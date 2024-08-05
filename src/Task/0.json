@@ -1,0 +1,1938 @@
+{
+  "id": 0,
+  "name": "dfcf",
+  "url": "https://data.eastmoney.com/report/industry.jshtml",
+  "links": "https://data.eastmoney.com/report/industry.jshtml",
+  "create_time": "2024-06-02 13:06:25",
+  "update_time": "2024-06-02 13:52:58",
+  "version": "0.6.0",
+  "saveThreshold": 10,
+  "quitWaitTime": 60,
+  "environment": 0,
+  "maximizeWindow": 0,
+  "maxViewLength": 15,
+  "recordLog": 1,
+  "outputFormat": "xlsx",
+  "saveName": "current_time",
+  "dataWriteMode": 1,
+  "inputExcel": "",
+  "startFromExit": 0,
+  "pauseKey": "p",
+  "containJudge": false,
+  "browser": "chrome",
+  "removeDuplicate": 0,
+  "desc": "https://data.eastmoney.com/report/industry.jshtml",
+  "inputParameters": [
+    {
+      "id": 0,
+      "name": "urlList_0",
+      "nodeId": 1,
+      "nodeName": "打开网页",
+      "value": "https://data.eastmoney.com/report/industry.jshtml",
+      "desc": "要采集的网址列表，多行以\\n分开",
+      "type": "text",
+      "exampleValue": "https://data.eastmoney.com/report/industry.jshtml"
+    },
+    {
+      "id": 1,
+      "name": "loopText_1",
+      "nodeId": 11,
+      "nodeName": "循环 - 文本列表",
+      "desc": "要输入的文本/网址,多行以\\n分开",
+      "type": "text",
+      "exampleValue": "2\n3\n4",
+      "value": "2\n3\n4"
+    }
+  ],
+  "outputParameters": [
+    {
+      "id": 0,
+      "name": "参数14_文本",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "1"
+    },
+    {
+      "id": 1,
+      "name": "参数15_链接文本",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "互联网服务"
+    },
+    {
+      "id": 2,
+      "name": "参数16_链接地址",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "//quote.eastmoney.com/center/boardlist.html#boards-bk0447"
+    },
+    {
+      "id": 3,
+      "name": "参数17_文本",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "2.01%"
+    },
+    {
+      "id": 4,
+      "name": "参数18_链接文本",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "详细"
+    },
+    {
+      "id": 5,
+      "name": "参数19_链接地址",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "/report/industry.jshtml?hyid=447"
+    },
+    {
+      "id": 6,
+      "name": "参数20_链接文本",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "资金流"
+    },
+    {
+      "id": 7,
+      "name": "参数21_链接地址",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "/bkzj/447.html"
+    },
+    {
+      "id": 8,
+      "name": "参数22_链接文本",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "股吧"
+    },
+    {
+      "id": 9,
+      "name": "参数23_链接地址",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "//guba.eastmoney.com/list,bk0447.html"
+    },
+    {
+      "id": 10,
+      "name": "参数24_链接文本",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "专区"
+    },
+    {
+      "id": 11,
+      "name": "参数25_链接地址",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "//stock.eastmoney.com/hangye/hy447.html"
+    },
+    {
+      "id": 12,
+      "name": "参数26_链接文本",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "计算机行业周报：周观点：重视AI终端市场新机遇"
+    },
+    {
+      "id": 13,
+      "name": "参数27_链接地址",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "/report/zw_industry.jshtml?infocode=AP202406021635191070"
+    },
+    {
+      "id": 14,
+      "name": "参数28_文本",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "持有"
+    },
+    {
+      "id": 15,
+      "name": "参数29_文本",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "维持"
+    },
+    {
+      "id": 16,
+      "name": "参数30_链接文本",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "开源证券"
+    },
+    {
+      "id": 17,
+      "name": "参数31_链接地址",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "/report/orgpublish.jshtml?orgcode=80000162"
+    },
+    {
+      "id": 18,
+      "name": "参数32_文本",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "68"
+    },
+    {
+      "id": 19,
+      "name": "参数33_文本",
+      "desc": "",
+      "type": "text",
+      "recordASField": 1,
+      "exampleValue": "2024-06-02"
+    }
+  ],
+  "graph": [
+    {
+      "index": 0,
+      "id": 0,
+      "parentId": 0,
+      "type": -1,
+      "option": 0,
+      "title": "root",
+      "sequence": [
+        1,
+        11
+      ],
+      "parameters": {
+        "history": 1,
+        "tabIndex": 0,
+        "useLoop": false,
+        "xpath": "",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0
+      },
+      "isInLoop": false
+    },
+    {
+      "id": 1,
+      "index": 1,
+      "parentId": 0,
+      "type": 0,
+      "option": 1,
+      "title": "打开网页",
+      "sequence": [],
+      "isInLoop": false,
+      "position": 0,
+      "parameters": {
+        "useLoop": false,
+        "xpath": "",
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "url": "https://data.eastmoney.com/report/industry.jshtml",
+        "links": "https://data.eastmoney.com/report/industry.jshtml",
+        "maxWaitTime": 10,
+        "scrollType": 0,
+        "scrollCount": 1,
+        "scrollWaitTime": 1,
+        "cookies": ""
+      }
+    },
+    {
+      "id": -1,
+      "index": 2,
+      "parentId": 0,
+      "type": 0,
+      "option": 3,
+      "title": "提取数据",
+      "sequence": [],
+      "isInLoop": false,
+      "position": 1,
+      "parameters": {
+        "history": 4,
+        "tabIndex": -1,
+        "useLoop": false,
+        "xpath": "",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "clear": 0,
+        "newLine": 1,
+        "params": [
+          {
+            "nodeType": 0,
+            "contentType": 0,
+            "relative": false,
+            "name": "参数1_文本",
+            "desc": "",
+            "relativeXPath": "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[1]",
+            "allXPaths": [
+              "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[1]",
+              "//td[contains(., '1')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-9]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "1"
+              }
+            ],
+            "unique_index": "3xsd9p01j8flwx2y66q",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 0,
+            "contentType": 0,
+            "relative": false,
+            "name": "参数2_文本",
+            "desc": "",
+            "relativeXPath": "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[2]",
+            "allXPaths": [
+              "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[2]",
+              "//td[contains(., '互联网服务')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-8]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "互联网服务"
+              }
+            ],
+            "unique_index": "e468lfbqw8flwx2y66q",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 0,
+            "contentType": 0,
+            "relative": false,
+            "name": "参数3_文本",
+            "desc": "",
+            "relativeXPath": "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[3]",
+            "allXPaths": [
+              "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[3]",
+              "//td[contains(., '2.01%')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-7]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "2.01%"
+              }
+            ],
+            "unique_index": "27rvi2dlft6lwx2y66q",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 0,
+            "contentType": 0,
+            "relative": false,
+            "name": "参数4_文本",
+            "desc": "",
+            "relativeXPath": "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[4]",
+            "allXPaths": [
+              "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[4]",
+              "//td[contains(., '详细')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-6]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "详细 \n                  资金流 \n                  股吧 \n                  专区"
+              }
+            ],
+            "unique_index": "9zv59d1tqwhlwx2y66q",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 0,
+            "contentType": 0,
+            "relative": false,
+            "name": "参数5_文本",
+            "desc": "",
+            "relativeXPath": "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[5]",
+            "allXPaths": [
+              "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[5]",
+              "//td[contains(., '计算机行业周报：周观')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-5]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "计算机行业周报：周观点：重视AI终端市场新机遇"
+              }
+            ],
+            "unique_index": "fieuvlqbr7qlwx2y66q",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 0,
+            "contentType": 0,
+            "relative": false,
+            "name": "参数6_文本",
+            "desc": "",
+            "relativeXPath": "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[6]",
+            "allXPaths": [
+              "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[6]",
+              "//td[contains(., '持有')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-4]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "持有"
+              }
+            ],
+            "unique_index": "8dz2mafq83alwx2y66q",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 0,
+            "contentType": 0,
+            "relative": false,
+            "name": "参数7_文本",
+            "desc": "",
+            "relativeXPath": "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[7]",
+            "allXPaths": [
+              "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[7]",
+              "//td[contains(., '维持')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-3]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "维持"
+              }
+            ],
+            "unique_index": "52wo1sohvxilwx2y66q",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 0,
+            "contentType": 0,
+            "relative": false,
+            "name": "参数8_文本",
+            "desc": "",
+            "relativeXPath": "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[8]",
+            "allXPaths": [
+              "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[8]",
+              "//td[contains(., '开源证券')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-2]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "开源证券"
+              }
+            ],
+            "unique_index": "kby9853ngmlwx2y66q",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 0,
+            "contentType": 0,
+            "relative": false,
+            "name": "参数9_文本",
+            "desc": "",
+            "relativeXPath": "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[9]",
+            "allXPaths": [
+              "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[9]",
+              "//td[contains(., '68')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-1]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "68"
+              }
+            ],
+            "unique_index": "57ba455kzxylwx2y66r",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 0,
+            "contentType": 0,
+            "relative": false,
+            "name": "参数10_文本",
+            "desc": "",
+            "relativeXPath": "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]",
+            "allXPaths": [
+              "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]",
+              "//table[contains(., '序号行业名称涨跌幅相')]",
+              "//TABLE[@class='table-model']",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "序号行业名称涨跌幅相关报告名称东财评级评级变动机构名称近一月行业研报数日期1互联网服务2.01%详细 \n                  资金流 \n                  股吧 \n                  专区计算机行业周报：周观点：重视AI终端市场新机遇持有维持开源证券682024-06-022有色金属-0.27%详细 \n                  资金流 \n                  股吧 \n                  专区有色金属周报：政策利好行业中长期发展，价格“中场休息”迎布局良机持有维持民生证券1152024-06-023钢铁行业-0.63%详细 \n                  资金流 \n                  股吧 \n                  专区钢铁行业跟踪周报：需求端仍显疲弱，钢价有所回落增持维持东吴证券382024-06-024通信设备1.85%详细 \n                  资金流 \n                  股吧 \n                  专区通信行业周报：卫星产业催化不断，把握卫星投资机会持有维持开源证券672024-06-025通用设备1.32%详细 \n                  资金流 \n                  股吧 \n                  专区电动工具行业深度报告：开启补库周期，行业拐点向上持有维持国海证券762024-06-026环保行业-0.27%详细 \n                  资金流 \n                  股吧 \n                  专区环保：《2024-2025年节能降碳行动方案》点评-明确节能减排约束性指标，部署十大重点任务持有维持国海证券122024-06-027电力行业-0.87%详细 \n                  资金流 \n                  股吧 \n                  专区电力：《2024－2025年节能降碳行动方案》点评-强化绿电需求侧指标 有望改善新能源消纳增持维持华源证券392024-06-028互联网服务2.01%详细 \n                  资金流 \n                  股吧 \n                  专区计算机周报：AI PC：终端变革第一“枪”持有维持民生证券682024-06-019石油行业-0.27%详细 \n                  资金流 \n                  股吧 \n                  专区石化周报：当前供需紧平衡，关注OPEC+6月2日会议持有维持民生证券292024-06-0110钢铁行业-0.63%详细 \n                  资金流 \n                  股吧 \n                  专区钢铁周报：节能降碳行动方案明确调控粗钢产量，提振钢铁基本面预期持有维持民生证券382024-06-0111橡胶制品-0.15%详细 \n                  资金流 \n                  股吧 \n                  专区化工行业行业周报：化工行业周报：液氯、氯化钾等价格上扬--信达证券72024-06-0112钢铁行业-0.63%详细 \n                  资金流 \n                  股吧 \n                  专区2024年继续执行粗钢产量平控，钢铁供需形势有望改善钢铁持有维持信达证券382024-06-0113煤炭行业0.48%详细 \n                  资金流 \n                  股吧 \n                  专区煤炭开采：国务院印发节能降碳方案，严格合理控制煤炭消费持有维持信达证券552024-06-0114煤炭行业0.48%详细 \n                  资金流 \n                  股吧 \n                  专区煤炭周报：煤价震荡盘整，涨价有望提前启动持有维持民生证券552024-06-0115电力行业-0.87%详细 \n                  资金流 \n                  股吧 \n                  专区公用事业—电力天然气周报：《2024-2025年节能降碳行动方案》出台，4月天然气表观消费量同比增长11.8%持有维持信达证券392024-06-0116通信设备1.85%详细 \n                  资金流 \n                  股吧 \n                  专区通信行业周报：时空信息集团正式成立，商业航天加速启动持有维持华金证券672024-06-0117农牧饲渔-0.17%详细 \n                  资金流 \n                  股吧 \n                  专区农林牧渔行业投资策略：猪周期拐点渐近，养殖链全面受益持有维持开源证券832024-06-0118纺织服装0.97%详细 \n                  资金流 \n                  股吧 \n                  专区夕阳产业？不，纺织业也有新质生产力！数码喷印设备龙头：外销占比过半，盈利令人汗颜--北京韬联科技542024-05-3119电源设备-0.37%详细 \n                  资金流 \n                  股吧 \n                  专区新能源汽车行业动态点评：国务院印发《2024—2025年节能降碳行动方案》，有望推动行业供给侧改革增持维持中银证券192024-05-3120商业百货0.70%详细 \n                  资金流 \n                  股吧 \n                  专区户外行业深度：健康与情绪价值，开启内需新篇章增持维持华福证券492024-05-3121食品饮料-0.07%详细 \n                  资金流 \n                  股吧 \n                  专区食品饮料：植提甜味剂专题：快速扩容的代糖黄金赛道增持维持华福证券852024-05-3122电池-0.10%详细 \n                  资金流 \n                  股吧 \n                  专区电力设备及新能源行业新能源周报（第88期）：重视光伏的“价极必反”，海外市场边际向好持有维持太平洋1202024-05-3123医疗器械0.99%详细 \n                  资金流 \n                  股吧 \n                  专区医药生物行业专题研究：家用呼吸机：海外去库存有望迎来拐点增持维持国联证券92024-05-3124互联网服务2.01%详细 \n                  资金流 \n                  股吧 \n                  专区海外行业专题研究：香港Web3.0监管框架逐渐清晰，生态繁荣可期--民生证券682024-05-3125通用设备1.32%详细 \n                  资金流 \n                  股吧 \n                  专区中国假肢行业市场规模测算逻辑模型 头豹词条报告系列-无头豹研究院762024-05-3126通用设备1.32%详细 \n                  资金流 \n                  股吧 \n                  专区假肢行业：重塑生活的力量，智能假肢技术的飞跃与行业前景展望 头豹词条报告系列-无头豹研究院762024-05-3127专用设备1.06%详细 \n                  资金流 \n                  股吧 \n                  专区2024年中国人形机器人行业研究：关注人形机器人产业链机遇（精简版）-无头豹研究院152024-05-3128通用设备1.32%详细 \n                  资金流 \n                  股吧 \n                  专区机械工业行业信息点评：《2024-2025年节能降碳行动方案》发布，非常规油气、空分、轨交设备等有望受益--海通国际762024-05-3129化学原料-0.75%详细 \n                  资金流 \n                  股吧 \n                  专区基础化工行业专题研究：盈利或已触底、在建降速，推荐化工“硬资产”中性维持天风证券182024-05-3130化学制品-0.20%详细 \n                  资金流 \n                  股吧 \n                  专区全球粉末涂料行业市场持续增长，粉末涂料用聚酯树脂行业迎契机（三）--深圳汉鼎智库咨询服务812024-05-3131水泥建材-0.37%详细 \n                  资金流 \n                  股吧 \n                  专区全球粉末涂料行业市场持续增长，粉末涂料用聚酯树脂行业迎契机（一）-无深圳汉鼎智库咨询服务452024-05-3132水泥建材-0.37%详细 \n                  资金流 \n                  股吧 \n                  专区全球粉末涂料行业市场持续增长，粉末涂料用聚酯树脂行业迎契机（二）-无深圳汉鼎智库咨询服务452024-05-3133银行0.34%详细 \n                  资金流 \n                  股吧 \n                  专区银行理财产品周观察：理财公司将迎来评级，理财产品发展会走向何方--华宝证券682024-05-3134游戏2.35%详细 \n                  资金流 \n                  股吧 \n                  专区传媒：电商平台“618”举措连连，广告营销板块有望受益增持维持甬兴证券502024-05-3135电池-0.10%详细 \n                  资金流 \n                  股吧 \n                  专区电力设备：节能降碳行动方案发布，消纳红线放开增持维持甬兴证券1202024-05-3136电池-0.10%详细 \n                  资金流 \n                  股吧 \n                  专区新能源汽车之800V高压平台篇：车桩电池三位一体，高压快充迎新机遇-无招商银行1202024-05-3137银行0.34%详细 \n                  资金流 \n                  股吧 \n                  专区银行业简评：银行业涉房资产跟踪：融资支持力度加大，对公风险明显放缓中性无东海证券682024-05-3138中药0.22%详细 \n                  资金流 \n                  股吧 \n                  专区医药生物行业2024年5月投资策略：一季报整体表现承压，创新药商业化成效卓著增持维持国信证券332024-05-3139农牧饲渔-0.17%详细 \n                  资金流 \n                  股吧 \n                  专区养殖业月度简报：产能延续去化，猪价加速上涨持有维持西南证券832024-05-3140半导体0.60%详细 \n                  资金流 \n                  股吧 \n                  专区半导体行业月度报告：CoWoS、 HBM投资热度不减，大基金三期成立提振信心买入维持中国银河912024-05-3141通信设备1.85%详细 \n                  资金流 \n                  股吧 \n                  专区通信行业事件点评：时空信息集团落地雄安，关注北斗时空投资机会持有维持民生证券672024-05-3142化学制品-0.20%详细 \n                  资金流 \n                  股吧 \n                  专区基础化工行业专题研究：制冷剂：配额落地，景气高启中性维持天风证券812024-05-3143工程建设0.18%详细 \n                  资金流 \n                  股吧 \n                  专区建筑装饰行业月报：地产新政暖风频吹，稳增长修复价值买入维持中国银河282024-05-3144汽车零部件1.22%详细 \n                  资金流 \n                  股吧 \n                  专区AI+汽车智能化系列之五：智驾算法步入深水区，头部玩家有望持续领跑--东吴证券1172024-05-3145食品饮料-0.07%详细 \n                  资金流 \n                  股吧 \n                  专区现制茶饮投资探讨：拥抱极致性价比与下沉时代--华安证券852024-05-3146通用设备1.32%详细 \n                  资金流 \n                  股吧 \n                  专区机械设备行业周报：关注5月PMI数据，国内制造业有望维持复苏态势增持维持华福证券762024-05-3147游戏2.35%详细 \n                  资金流 \n                  股吧 \n                  专区游戏Ⅱ行业点评：《未成年人网络游戏服务消费管理要求》征求意见稿发布，明确权责划分、退费标准有据可依中性维持财信证券502024-05-3148汽车零部件1.22%详细 \n                  资金流 \n                  股吧 \n                  专区2024中国汽车智能底盘产业技术趋势研究报告-无亿欧智库1172024-05-3149航天航空2.42%详细 \n                  资金流 \n                  股吧 \n                  专区航天装备行业研究周报：国内商业航天加速跑或将开启建设元年，国际太空资源争夺进入白热化增持首次天风证券352024-05-3150通信设备1.85%详细 \n                  资金流 \n                  股吧 \n                  专区通信：星座计划再扩容，蓝箭航天对标Space X星箭一体发展路线持有维持华金证券672024-05-31"
+              }
+            ],
+            "unique_index": "xxyltuvt0hhlwx2y66r",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": -1,
+      "index": 3,
+      "parentId": 0,
+      "type": 1,
+      "option": 8,
+      "title": "循环采集数据",
+      "sequence": [
+        4
+      ],
+      "isInLoop": false,
+      "position": 1,
+      "parameters": {
+        "history": 4,
+        "tabIndex": -1,
+        "useLoop": false,
+        "xpath": "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr/td",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "scrollType": 0,
+        "scrollCount": 1,
+        "scrollWaitTime": 1,
+        "loopType": 1,
+        "pathList": "",
+        "code": "",
+        "waitTime": 0,
+        "exitCount": 0,
+        "exitElement": "//body",
+        "historyWait": 2,
+        "breakMode": 0,
+        "breakCode": "",
+        "breakCodeWaitTime": 0,
+        "skipCount": 0,
+        "allXPaths": [
+          "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[1]",
+          "//td[contains(., '1')]",
+          "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-9]"
+        ]
+      }
+    },
+    {
+      "id": -1,
+      "index": 4,
+      "parentId": 2,
+      "type": 0,
+      "option": 3,
+      "title": "提取数据",
+      "sequence": [],
+      "isInLoop": true,
+      "position": 0,
+      "parameters": {
+        "history": 4,
+        "tabIndex": -1,
+        "useLoop": false,
+        "xpath": "",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "clear": 0,
+        "newLine": 1,
+        "params": [
+          {
+            "nodeType": 0,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数11_文本",
+            "desc": "",
+            "extractType": 0,
+            "relativeXPath": "",
+            "allXPaths": "",
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "1"
+              }
+            ],
+            "unique_index": "x3psxgn7mllwx30ai1",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": -1,
+      "index": 5,
+      "parentId": 0,
+      "type": 1,
+      "option": 8,
+      "title": "循环采集数据",
+      "sequence": [
+        6
+      ],
+      "isInLoop": false,
+      "position": 1,
+      "parameters": {
+        "history": 4,
+        "tabIndex": -1,
+        "useLoop": false,
+        "xpath": "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "scrollType": 0,
+        "scrollCount": 1,
+        "scrollWaitTime": 1,
+        "loopType": 1,
+        "pathList": "",
+        "code": "",
+        "waitTime": 0,
+        "exitCount": 0,
+        "exitElement": "//body",
+        "historyWait": 2,
+        "breakMode": 0,
+        "breakCode": "",
+        "breakCodeWaitTime": 0,
+        "skipCount": 0,
+        "allXPaths": [
+          "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[1]",
+          "//td[contains(., '1')]",
+          "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-9]"
+        ]
+      }
+    },
+    {
+      "id": -1,
+      "index": 6,
+      "parentId": 2,
+      "type": 0,
+      "option": 3,
+      "title": "提取数据",
+      "sequence": [],
+      "isInLoop": true,
+      "position": 0,
+      "parameters": {
+        "history": 4,
+        "tabIndex": -1,
+        "useLoop": false,
+        "xpath": "",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "clear": 0,
+        "newLine": 1,
+        "params": [
+          {
+            "nodeType": 0,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数12_文本",
+            "desc": "",
+            "extractType": 0,
+            "relativeXPath": "",
+            "allXPaths": "",
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "1"
+              }
+            ],
+            "unique_index": "56qbhjt5qznlwx31hpq",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": -1,
+      "index": 7,
+      "parentId": 0,
+      "type": 1,
+      "option": 8,
+      "title": "循环采集数据",
+      "sequence": [],
+      "isInLoop": false,
+      "position": 1,
+      "parameters": {
+        "history": 4,
+        "tabIndex": -1,
+        "useLoop": false,
+        "xpath": "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "scrollType": 0,
+        "scrollCount": 1,
+        "scrollWaitTime": 1,
+        "loopType": 1,
+        "pathList": "",
+        "code": "",
+        "waitTime": 0,
+        "exitCount": 0,
+        "exitElement": "//body",
+        "historyWait": 2,
+        "breakMode": 0,
+        "breakCode": "",
+        "breakCodeWaitTime": 0,
+        "skipCount": 0,
+        "allXPaths": [
+          "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]/td[1]",
+          "//td[contains(., '1')]",
+          "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-9]"
+        ]
+      }
+    },
+    {
+      "id": -1,
+      "index": 8,
+      "parentId": 2,
+      "type": 0,
+      "option": 3,
+      "title": "提取数据",
+      "sequence": [],
+      "isInLoop": true,
+      "position": 0,
+      "parameters": {
+        "history": 4,
+        "tabIndex": -1,
+        "useLoop": false,
+        "xpath": "",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "clear": 0,
+        "newLine": 1,
+        "params": [
+          {
+            "nodeType": 0,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数13_文本",
+            "desc": "",
+            "extractType": 0,
+            "relativeXPath": "",
+            "allXPaths": "",
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "1"
+              }
+            ],
+            "unique_index": "ccf6h493ppmlwx33jmz",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "index": 9,
+      "parentId": 2,
+      "type": 1,
+      "option": 8,
+      "title": "循环采集数据",
+      "sequence": [
+        10
+      ],
+      "isInLoop": true,
+      "position": 0,
+      "parameters": {
+        "history": 4,
+        "tabIndex": -1,
+        "useLoop": false,
+        "xpath": "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "scrollType": 0,
+        "scrollCount": 1,
+        "scrollWaitTime": 1,
+        "loopType": 1,
+        "pathList": "",
+        "code": "",
+        "waitTime": 0,
+        "exitCount": 0,
+        "exitElement": "//body",
+        "historyWait": 2,
+        "breakMode": 0,
+        "breakCode": "",
+        "breakCodeWaitTime": 0,
+        "skipCount": 0,
+        "allXPaths": [
+          "/html/body/div[1]/div[8]/div[2]/div[5]/table[1]/tbody[1]/tr[1]",
+          "//tr[contains(., '1互联网服务2.01')]",
+          "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "index": 10,
+      "parentId": 3,
+      "type": 0,
+      "option": 3,
+      "title": "提取数据",
+      "sequence": [],
+      "isInLoop": true,
+      "position": 0,
+      "parameters": {
+        "history": 4,
+        "tabIndex": -1,
+        "useLoop": false,
+        "xpath": "",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "clear": 0,
+        "newLine": 1,
+        "params": [
+          {
+            "nodeType": 0,
+            "contentType": 1,
+            "relative": true,
+            "name": "参数14_文本",
+            "desc": "",
+            "relativeXPath": "/td[1]",
+            "allXPaths": [
+              "/td[1]",
+              "//td[contains(., '1')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-9]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "1"
+              }
+            ],
+            "unique_index": "/td[1]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 1,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数15_链接文本",
+            "desc": "",
+            "relativeXPath": "/td[2]/a[1]",
+            "allXPaths": [
+              "/td[2]/a[1]",
+              "//a[contains(., '互联网服务')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-8]/a"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "互联网服务"
+              }
+            ],
+            "unique_index": "/td[2]/a[1]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 2,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数16_链接地址",
+            "desc": "",
+            "relativeXPath": "/td[2]/a[1]",
+            "allXPaths": [
+              "/td[2]/a[1]",
+              "//a[contains(., '互联网服务')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-8]/a"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "//quote.eastmoney.com/center/boardlist.html#boards-bk0447"
+              }
+            ],
+            "unique_index": "/td[2]/a[1]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 0,
+            "contentType": 1,
+            "relative": true,
+            "name": "参数17_文本",
+            "desc": "",
+            "relativeXPath": "/td[3]/span[1]",
+            "allXPaths": [
+              "/td[3]/span[1]",
+              "//span[contains(., '2.01%')]",
+              "//SPAN[@class='hqspan']",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-7]/span"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "2.01%"
+              }
+            ],
+            "unique_index": "/td[3]/span[1]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 1,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数18_链接文本",
+            "desc": "",
+            "relativeXPath": "/td[4]/a[1]",
+            "allXPaths": [
+              "/td[4]/a[1]",
+              "//a[contains(., '详细')]",
+              "//A[@class='red']",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-6]/a[last()-3]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "详细"
+              }
+            ],
+            "unique_index": "/td[4]/a[1]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 2,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数19_链接地址",
+            "desc": "",
+            "relativeXPath": "/td[4]/a[1]",
+            "allXPaths": [
+              "/td[4]/a[1]",
+              "//a[contains(., '详细')]",
+              "//A[@class='red']",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-6]/a[last()-3]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "/report/industry.jshtml?hyid=447"
+              }
+            ],
+            "unique_index": "/td[4]/a[1]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 1,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数20_链接文本",
+            "desc": "",
+            "relativeXPath": "/td[4]/a[2]",
+            "allXPaths": [
+              "/td[4]/a[2]",
+              "//a[contains(., '资金流')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-6]/a[last()-2]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "资金流"
+              }
+            ],
+            "unique_index": "/td[4]/a[2]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 2,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数21_链接地址",
+            "desc": "",
+            "relativeXPath": "/td[4]/a[2]",
+            "allXPaths": [
+              "/td[4]/a[2]",
+              "//a[contains(., '资金流')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-6]/a[last()-2]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "/bkzj/447.html"
+              }
+            ],
+            "unique_index": "/td[4]/a[2]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 1,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数22_链接文本",
+            "desc": "",
+            "relativeXPath": "/td[4]/a[3]",
+            "allXPaths": [
+              "/td[4]/a[3]",
+              "//a[contains(., '股吧')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-6]/a[last()-1]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "股吧"
+              }
+            ],
+            "unique_index": "/td[4]/a[3]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 2,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数23_链接地址",
+            "desc": "",
+            "relativeXPath": "/td[4]/a[3]",
+            "allXPaths": [
+              "/td[4]/a[3]",
+              "//a[contains(., '股吧')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-6]/a[last()-1]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "//guba.eastmoney.com/list,bk0447.html"
+              }
+            ],
+            "unique_index": "/td[4]/a[3]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 1,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数24_链接文本",
+            "desc": "",
+            "relativeXPath": "/td[4]/a[4]",
+            "allXPaths": [
+              "/td[4]/a[4]",
+              "//a[contains(., '专区')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-6]/a"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "专区"
+              }
+            ],
+            "unique_index": "/td[4]/a[4]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 2,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数25_链接地址",
+            "desc": "",
+            "relativeXPath": "/td[4]/a[4]",
+            "allXPaths": [
+              "/td[4]/a[4]",
+              "//a[contains(., '专区')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-6]/a"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "//stock.eastmoney.com/hangye/hy447.html"
+              }
+            ],
+            "unique_index": "/td[4]/a[4]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 1,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数26_链接文本",
+            "desc": "",
+            "relativeXPath": "/td[5]/a[1]",
+            "allXPaths": [
+              "/td[5]/a[1]",
+              "//a[contains(., '计算机行业周报：周观')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-5]/a"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "计算机行业周报：周观点：重视AI终端市场新机遇"
+              }
+            ],
+            "unique_index": "/td[5]/a[1]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 2,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数27_链接地址",
+            "desc": "",
+            "relativeXPath": "/td[5]/a[1]",
+            "allXPaths": [
+              "/td[5]/a[1]",
+              "//a[contains(., '计算机行业周报：周观')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-5]/a"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "/report/zw_industry.jshtml?infocode=AP202406021635191070"
+              }
+            ],
+            "unique_index": "/td[5]/a[1]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 0,
+            "contentType": 1,
+            "relative": true,
+            "name": "参数28_文本",
+            "desc": "",
+            "relativeXPath": "/td[6]",
+            "allXPaths": [
+              "/td[6]",
+              "//td[contains(., '持有')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-4]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "持有"
+              }
+            ],
+            "unique_index": "/td[6]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 0,
+            "contentType": 1,
+            "relative": true,
+            "name": "参数29_文本",
+            "desc": "",
+            "relativeXPath": "/td[7]",
+            "allXPaths": [
+              "/td[7]",
+              "//td[contains(., '维持')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-3]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "维持"
+              }
+            ],
+            "unique_index": "/td[7]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 1,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数30_链接文本",
+            "desc": "",
+            "relativeXPath": "/td[8]/a[1]",
+            "allXPaths": [
+              "/td[8]/a[1]",
+              "//a[contains(., '开源证券')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-2]/a"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "开源证券"
+              }
+            ],
+            "unique_index": "/td[8]/a[1]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 2,
+            "contentType": 0,
+            "relative": true,
+            "name": "参数31_链接地址",
+            "desc": "",
+            "relativeXPath": "/td[8]/a[1]",
+            "allXPaths": [
+              "/td[8]/a[1]",
+              "//a[contains(., '开源证券')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-2]/a"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "/report/orgpublish.jshtml?orgcode=80000162"
+              }
+            ],
+            "unique_index": "/td[8]/a[1]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 0,
+            "contentType": 1,
+            "relative": true,
+            "name": "参数32_文本",
+            "desc": "",
+            "relativeXPath": "/td[9]",
+            "allXPaths": [
+              "/td[9]",
+              "//td[contains(., '68')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td[last()-1]"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "68"
+              }
+            ],
+            "unique_index": "/td[9]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          },
+          {
+            "nodeType": 0,
+            "contentType": 1,
+            "relative": true,
+            "name": "参数33_文本",
+            "desc": "",
+            "relativeXPath": "/td[10]",
+            "allXPaths": [
+              "/td[10]",
+              "//td[contains(., '2024-06-02')]",
+              "/html/body/div[last()-5]/div[last()-1]/div/div[last()-1]/table/tbody/tr[last()-49]/td"
+            ],
+            "exampleValues": [
+              {
+                "num": 0,
+                "value": "2024-06-02"
+              }
+            ],
+            "unique_index": "/td[10]",
+            "iframe": false,
+            "default": "",
+            "paraType": "text",
+            "recordASField": 1,
+            "beforeJS": "",
+            "beforeJSWaitTime": 0,
+            "JS": "",
+            "JSWaitTime": 0,
+            "afterJS": "",
+            "afterJSWaitTime": 0,
+            "downloadPic": 0,
+            "splitLine": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "index": 11,
+      "parentId": 0,
+      "type": 1,
+      "option": 8,
+      "title": "循环 - 文本列表",
+      "sequence": [
+        9,
+        13,
+        14
+      ],
+      "isInLoop": false,
+      "position": 1,
+      "parameters": {
+        "history": 7,
+        "tabIndex": -1,
+        "useLoop": false,
+        "xpath": "//*[contains(@class, \"pagerbox\")]/a[8]",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "scrollType": 0,
+        "scrollCount": 1,
+        "scrollWaitTime": 1,
+        "loopType": 3,
+        "pathList": "",
+        "code": "",
+        "waitTime": 0,
+        "exitCount": 3,
+        "exitElement": "//body",
+        "historyWait": 2,
+        "breakMode": 0,
+        "breakCode": "",
+        "breakCodeWaitTime": 0,
+        "skipCount": 0,
+        "allXPaths": [
+          "/html/body/div[1]/div[8]/div[2]/div[6]/div[1]/a[8]",
+          "//a[contains(., '下一页')]",
+          "/html/body/div[last()-5]/div[last()-1]/div/div/div[last()-1]/a"
+        ],
+        "textList": "2\n3\n4"
+      }
+    },
+    {
+      "id": -1,
+      "index": 12,
+      "parentId": 2,
+      "type": 0,
+      "option": 2,
+      "title": "点击下一页",
+      "sequence": [],
+      "isInLoop": true,
+      "position": 1,
+      "parameters": {
+        "history": 7,
+        "tabIndex": -1,
+        "useLoop": true,
+        "xpath": "",
+        "iframe": false,
+        "wait": 2,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "scrollType": 0,
+        "scrollCount": 1,
+        "scrollWaitTime": 1,
+        "clickWay": 0,
+        "newTab": 0,
+        "maxWaitTime": 10,
+        "params": [],
+        "alertHandleType": 0,
+        "allXPaths": [
+          "/html/body/div[1]/div[8]/div[2]/div[6]/div[1]/a[8]",
+          "//a[contains(., '下一页')]",
+          "/html/body/div[last()-5]/div[last()-1]/div/div/div[last()-1]/a"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "index": 13,
+      "parentId": 2,
+      "type": 0,
+      "option": 4,
+      "title": "输入文字",
+      "sequence": [],
+      "isInLoop": true,
+      "position": 1,
+      "parameters": {
+        "history": 7,
+        "tabIndex": -1,
+        "useLoop": true,
+        "xpath": "//*[@id=\"gotopageindex\"]",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "value": "",
+        "index": 0,
+        "allXPaths": [
+          "/html/body/div[1]/div[8]/div[2]/div[6]/div[2]/form[1]/input[1]",
+          "//input[contains(., '')]",
+          "id(\"gotopageindex\")",
+          "//INPUT[@class='ipt']",
+          "/html/body/div[last()-5]/div[last()-1]/div/div/div/form/input[last()-1]"
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "index": 14,
+      "parentId": 2,
+      "type": 0,
+      "option": 2,
+      "title": "点击元素",
+      "sequence": [],
+      "isInLoop": true,
+      "position": 2,
+      "parameters": {
+        "history": 7,
+        "tabIndex": -1,
+        "useLoop": false,
+        "xpath": "/html/body/div[1]/div[8]/div[2]/div[6]/div[2]/form[1]/input[2]",
+        "iframe": false,
+        "wait": 2,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "scrollType": 0,
+        "scrollCount": 1,
+        "scrollWaitTime": 1,
+        "clickWay": 0,
+        "newTab": 0,
+        "maxWaitTime": 10,
+        "params": [],
+        "alertHandleType": 0,
+        "allXPaths": [
+          "/html/body/div[1]/div[8]/div[2]/div[6]/div[2]/form[1]/input[2]",
+          "//input[contains(., '')]",
+          "//INPUT[@class='btn']",
+          "/html/body/div[last()-5]/div[last()-1]/div/div/div/form/input"
+        ]
+      }
+    },
+    {
+      "id": -1,
+      "index": 15,
+      "parentId": 2,
+      "type": 0,
+      "option": 5,
+      "title": "执行JavaScript",
+      "sequence": [],
+      "isInLoop": true,
+      "position": 1,
+      "parameters": {
+        "history": 1,
+        "tabIndex": 0,
+        "useLoop": false,
+        "xpath": "",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "clear": 0,
+        "newLine": 1,
+        "codeMode": 0,
+        "code": "",
+        "waitTime": 0,
+        "recordASField": 0,
+        "paraType": "text",
+        "emailConfig": {
+          "host": "",
+          "port": 465,
+          "username": "",
+          "password": "",
+          "from": "",
+          "to": "",
+          "subject": "",
+          "content": ""
+        }
+      }
+    },
+    {
+      "id": -1,
+      "index": 16,
+      "parentId": 2,
+      "type": 0,
+      "option": 6,
+      "title": "切换下拉选项",
+      "sequence": [],
+      "isInLoop": true,
+      "position": 1,
+      "parameters": {
+        "history": 1,
+        "tabIndex": 0,
+        "useLoop": false,
+        "xpath": "",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "optionMode": 0,
+        "optionValue": "",
+        "index": 0
+      }
+    },
+    {
+      "id": -1,
+      "index": 17,
+      "parentId": 2,
+      "type": 0,
+      "option": 4,
+      "title": "输入文字",
+      "sequence": [],
+      "isInLoop": true,
+      "position": 1,
+      "parameters": {
+        "history": 1,
+        "tabIndex": 0,
+        "useLoop": false,
+        "xpath": "",
+        "iframe": false,
+        "wait": 0,
+        "waitType": 0,
+        "beforeJS": "",
+        "beforeJSWaitTime": 0,
+        "afterJS": "",
+        "afterJSWaitTime": 0,
+        "waitElement": "",
+        "waitElementTime": 10,
+        "waitElementIframeIndex": 0,
+        "value": "",
+        "index": 0
+      }
+    }
+  ]
+}

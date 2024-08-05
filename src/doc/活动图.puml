@@ -1,0 +1,132 @@
+@startuml
+start
+
+:读取启动项bootstrap配置;
+:创建Chrome选项options;
+if (设置options) then
+:设置用户信息;
+stop
+else
+:从json中加载任务;
+:创建selenium service;
+:创建ChromeDriver，并打开浏览器;
+:初始化BrowserThread;
+note left:读取steps.txt，用于恢复采集，避免重复采集，\n该参数在提取数据那一步会用到。
+group 执行BrowserThread
+:遍历url;
+group 执行executeNode;
+:从json中提取参数，并判断属于哪种任务;
+:执行executeNode;
+fork
+    #palegreen:0 or 10;
+    :root操作，再次执行executeNode;
+fork again
+    #palegreen:1;
+    :打开网页openPage;
+    :设置窗口大小、是否向下滚动等参数;
+fork again
+    #palegreen:2;
+    :点击元素clickElement;
+    :等待页面加载完成;
+    fork
+        :相对坐标的点击;
+    fork again
+        :selenium点击;
+    fork again
+        :js点击;
+    end merge
+    :根据参数配置向下滚动;
+fork again
+    #palegreen:3;
+    fork
+        :提取数据getData;
+        :判断是否需要先清除输出参数;
+        :使用etree.HTML加载网页数据;
+        :判断是否有循环元素;
+        partition 循环遍历for p in param["params"]:\n对每个字段进行采集 {
+            :判断资源类型(href/text/src);
+            :获取实际值，并将值保存到outputparameters中;
+        }
+        :将获取的所有值放到数组中;
+    fork again
+        :保存数据saveData;
+    end merge
+fork again
+    #palegreen:4;
+    :输入文字inputInfo;
+    #pink:调用<color:red>第2步</color>，执行前置JS;
+    :填充输入的值;
+    #pink:调用<color:red>第2步</color>，执行JS;
+fork again
+    #palegreen:5;
+    fork
+        :自定义操作customOperation;
+    fork again
+        :保存数据saveData;
+    end merge
+fork again
+    #palegreen:6;
+    :切换下拉框switchSelect;
+fork again
+    #palegreen:7;
+    :鼠标移动到元素上moveToElement;
+fork again
+    #palegreen:8;
+    :循环loopExecute;
+    :记录本次循环内的标签页的ID;
+    split
+    #lightblue:quickExtractable;
+    :切换到主页面;
+    split
+    :1;
+    :不固定元素列表;
+    :提取行数据;
+    split again
+    :2;
+    :固定元素列表;
+    :提取行数据;
+    end split
+    partition 循环遍历for p in param["params"]:\n对每个字段进行采集 {
+        :判断资源类型(href/text/src);
+        :获取实际值，并将值保存到outputparameters中;
+    }
+    :保存数据saveData;
+    split again
+    #lightblue:0\n单个元素循环;
+    :设置计数器count和标志位finished;
+    if (是否正常执行) then (yes)
+    :;
+    :;
+    else (no)
+    #pink:执行executeNode，\n将参数中剩下指令继续执行;
+    :将finished设为true，并退出循环;
+    end if
+    if (判断是否finished) then (no)
+    #pink:执行executeNode，\n将参数中剩下指令继续执行;
+    :退出循环;
+    else (yes)
+    end if
+    :计数器count+1;
+    :如果参数中循环次数等于count，则退出循环;
+    :execute_code:如果设置了循环条件，\n判断是否满足退出条件，满足则退出循环;
+    split again
+    #lightblue:1;
+    split again
+    #lightblue:2;
+    split again
+    #lightblue:3;
+    split again
+    #lightblue:4;
+    split again
+    #lightblue:7;
+    end split
+    :;
+    :;
+fork again
+    #palegreen:9;
+    :分支条件judgeExecute;
+end merge
+:等待一段时间;
+end group
+stop
+@enduml
