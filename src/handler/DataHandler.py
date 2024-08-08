@@ -1,5 +1,6 @@
 import json
 
+import html2text
 from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
 from selenium.common.exceptions import StaleElementReferenceException, InvalidSelectorException
 from selenium.common.exceptions import TimeoutException
@@ -10,6 +11,7 @@ import re
 import sys
 import time
 from multiprocessing import freeze_support
+import pdfkit
 
 from ..config.kafka.kafka_producer import sendMsg
 from ..utils.CodeUtil import execute_code, execute_exec_code
@@ -167,18 +169,23 @@ def saveData(self, exit=False):
             #     self.mysql.write_to_mysql(
             #         self.OUTPUT, self.outputParametersRecord, self.outputParametersTypes)
 
-            if self.topic == '':
-                self.topic = "defaultTopic"
-            # 这里只取最终结果，其他信息不用
-            result = ''
-            if len(self.OUTPUT) > 0:
-                result = self.OUTPUT[0]
-            else:
-                return
-            msg = json.dumps(result, ensure_ascii=False)
-            # print("kafka topic: " + self.topic)
-            print("kafka topic: " + self.topic + ", kafka msg: " + msg)
-            sendMsg(self.topic, msg)
+            if self.outputFormat == "mhtml":
+                # save_page_as_md(self)
+                # save_page_as_pdf(self)
+                save_page_as_mhtml(self)
+            elif self.outputFormat == "kafka":
+
+                if self.topic == '':
+                    self.topic = "defaultTopic"
+                # 这里只取最终结果，其他信息不用
+                result = ''
+                if len(self.OUTPUT) > 0:
+                    result = self.OUTPUT[0]
+                else:
+                    return
+                msg = json.dumps(result, ensure_ascii=False)
+                print("kafka topic: " + self.topic + ", kafka msg: " + msg)
+                sendMsg(self.topic, msg)
 
             self.OUTPUT = []
             self.logs.truncate(0)  # 清空日志
@@ -242,104 +249,169 @@ def clearOutputParameters(self):
 
     # 提取数据操作
 def getData(self, param, loopElement, isInLoop=True, parentPath="", index=0):
-        parentPath = replace_field_values(
-            parentPath, self.outputParameters, self)
-        if param["clear"] == 1:
-            self.clearOutputParameters()
+    parentPath = replace_field_values(
+        parentPath, self.outputParameters, self)
+    if param["clear"] == 1:
+        self.clearOutputParameters()
+    try:
+        pageHTML = etree.HTML(self.browser.page_source)
+    except:
+        pageHTML = etree.HTML("")
+    if loopElement != "":  # 只在数据在循环中提取时才需要获取循环元素
         try:
-            pageHTML = etree.HTML(self.browser.page_source)
+            loopElementOuterHTML = loopElement.get_attribute('outerHTML')
         except:
-            pageHTML = etree.HTML("")
-        if loopElement != "":  # 只在数据在循环中提取时才需要获取循环元素
-            try:
-                loopElementOuterHTML = loopElement.get_attribute('outerHTML')
+            try:  # 循环点击每个链接如果没有新标签页打开，loopElement会丢失，此时需要重新获取
+                elements = self.browser.find_elements(
+                    By.XPATH, parentPath, iframe=param["params"][0]["iframe"])
+                loopElement = elements[index]
+                loopElementOuterHTML = loopElement.get_attribute(
+                    'outerHTML')
             except:
-                try:  # 循环点击每个链接如果没有新标签页打开，loopElement会丢失，此时需要重新获取
-                    elements = self.browser.find_elements(
-                        By.XPATH, parentPath, iframe=param["params"][0]["iframe"])
-                    loopElement = elements[index]
-                    loopElementOuterHTML = loopElement.get_attribute(
-                        'outerHTML')
-                except:
-                    loopElementOuterHTML = ""
-        else:
-            loopElementOuterHTML = ""
-        loopElementHTML = etree.HTML(loopElementOuterHTML)
-        for p in param["params"]:
-            if p["optimizable"]:
-                # 如果有默认值
-                if p.get("exec", '') != '':
-                    # local_vars = {'params': self.outputParameters, 'time': time}
-                    # exec(p["exec"], globals(), local_vars)
-                    # self.outputParameters[p['name']] = local_vars.get(p['name'], '')
-                    output = execute_exec_code(self, p["exec"], p['name'])
-                    self.outputParameters[p['name']] = output
+                loopElementOuterHTML = ""
+    else:
+        loopElementOuterHTML = ""
+    loopElementHTML = etree.HTML(loopElementOuterHTML)
+    for p in param["params"]:
+        if p["optimizable"]:
+            # 如果有默认值
+            if p.get("exec", '') != '':
+                # local_vars = {'params': self.outputParameters, 'time': time}
+                # exec(p["exec"], globals(), local_vars)
+                # self.outputParameters[p['name']] = local_vars.get(p['name'], '')
+                output = execute_exec_code(self, p["exec"], p['name'])
+                self.outputParameters[p['name']] = output
+                continue
+            try:
+                relativeXPath = replace_field_values(
+                    p["relativeXPath"], self.outputParameters, self)
+                # 只有当前环境不变变化才可以快速提取数据
+                if self.browser.iframe_env != p["iframe"]:
+                # if p["iframe"] or self.browser.iframe_env != p["iframe"]: # 如果是iframe，则不能快速提取数据，主要是各个上下文的iframe切换，但一般不会有人这么做
+                    p["optimizable"] = False
                     continue
+                # relativeXPath = relativeXPath.lower()
+                # relativeXPath = lowercase_tags_in_xpath(relativeXPath)
+                # 已经有text()或@href了，不需要再加
+                content_type = ""
+                if relativeXPath.find("/@href") >= 0 or relativeXPath.find("/text()") >= 0 or relativeXPath.find(
+                        "::text()") >= 0:
+                    content_type = ""
+                elif p["nodeType"] == 2:
+                    content_type = "//@href"
+                elif p["nodeType"] == 4:
+                    content_type = "//@src"
+                elif p["contentType"] == 1:
+                    content_type = "/text()"
+                elif p["contentType"] == 0:
+                    content_type = "//text()"
+                xpath = relativeXPath + content_type
+                if p["relative"]:
+                    # if relativeXPath == "":
+                    #     content = [loopElementHTML]
+                    # else:
+                    # 如果字串里有//即子孙查找，则不动语句
+                    if relativeXPath.find("//") >= 0:
+                        if xpath.startswith("/"):
+                            full_path = "(" + parentPath + ")" + \
+                                        "[" + str(index + 1) + "]" + \
+                                        relativeXPath + content_type
+                        else:  # 如果是id()这种形式，不需要包parentPath
+                            full_path = xpath
+                        try:
+                            content = pageHTML.xpath(full_path)
+                        except:
+                            content = []
+                    # 如果是id()这种形式，不需要包/html/body
+                    elif not relativeXPath.startswith("/"):
+                        try:
+                            content = loopElementHTML.xpath(xpath)
+                        except:
+                            content = []
+                    else:
+                        content = loopElementHTML.xpath(
+                            "/html/body/" + loopElementHTML[0][0].tag + xpath)
+                else:
+                    # 如果是id()或(//div)[1]这种形式，不需要包/html/body
+                    if xpath.find("/body") < 0 and xpath.startswith("/"):
+                        xpath = "/html/body" + xpath
+                    content = pageHTML.xpath(xpath)
+                if len(content) > 0:
+                    # html = etree.tostring(content[0], encoding='utf-8').decode('utf-8')
+                    # 拼接所有文本内容并去掉两边的空白
+                    content = ' '.join(result.strip()
+                                       for result in content if result.strip())
+                    if p["nodeType"] == 2 or p["nodeType"] == 4:
+                        base_url = self.browser.current_url
+                        # 合并链接相对路径为绝对路径
+                        content = urljoin(base_url, content)
+                else:
+                    content = p["default"]
+                    if not self.dataNotFoundKeys[p["name"]]:
+                        print_and_log(
+                            'Element %s not found with parameter name %s when extracting data, use default, this error will only show once' % (
+                                relativeXPath, p["name"]))
+                        print_and_log(
+                            "提取数据操作时，字段名 %s 对应XPath %s 未找到，使用默认值，本字段将不再重复报错" % (
+                                p["name"], relativeXPath))
+                        self.dataNotFoundKeys[p["name"]] = True
+            except Exception as e:
+                if not self.dataNotFoundKeys[p["name"]]:
+                    print_and_log(
+                        'Element %s not found with parameter name %s when extracting data, use default, this error will only show once' % (
+                            relativeXPath, p["name"]))
+                    print_and_log(
+                        "提取数据操作时，字段名 %s 对应XPath %s 未找到（请查看原因，如是否翻页太快页面元素未加载出来），使用默认值，本字段将不再重复报错" % (
+                            p["name"], relativeXPath))
+                    self.dataNotFoundKeys[p["name"]] = True
+            try:
+                self.outputParameters[p["name"]] = content
+            except:
+                self.outputParameters[p["name"]] = p["default"]
+    # 对于不能优化的操作，使用selenium执行
+    for p in param["params"]:
+        if not p["optimizable"]:
+            # 如果有默认值
+            if p.get("exec", '') != '':
+                output = execute_exec_code(self, p["exec"], p['name'])
+                self.outputParameters[p['name']] = output
+                continue
+            content = ""
+            relativeXPath = replace_field_values(
+                p["relativeXPath"], self.outputParameters, self)
+            if not (p["contentType"] == 5 or p["contentType"] == 6):  # 如果不是页面标题或URL，去找元素
                 try:
-                    relativeXPath = replace_field_values(
-                        p["relativeXPath"], self.outputParameters, self)
-                    # 只有当前环境不变变化才可以快速提取数据
-                    if self.browser.iframe_env != p["iframe"]:
-                    # if p["iframe"] or self.browser.iframe_env != p["iframe"]: # 如果是iframe，则不能快速提取数据，主要是各个上下文的iframe切换，但一般不会有人这么做
-                        p["optimizable"] = False
-                        continue
                     # relativeXPath = relativeXPath.lower()
                     # relativeXPath = lowercase_tags_in_xpath(relativeXPath)
-                    # 已经有text()或@href了，不需要再加
-                    content_type = ""
-                    if relativeXPath.find("/@href") >= 0 or relativeXPath.find("/text()") >= 0 or relativeXPath.find(
-                            "::text()") >= 0:
-                        content_type = ""
-                    elif p["nodeType"] == 2:
-                        content_type = "//@href"
-                    elif p["nodeType"] == 4:
-                        content_type = "//@src"
-                    elif p["contentType"] == 1:
-                        content_type = "/text()"
-                    elif p["contentType"] == 0:
-                        content_type = "//text()"
-                    xpath = relativeXPath + content_type
-                    if p["relative"]:
-                        # if relativeXPath == "":
-                        #     content = [loopElementHTML]
-                        # else:
-                        # 如果字串里有//即子孙查找，则不动语句
-                        if relativeXPath.find("//") >= 0:
-                            if xpath.startswith("/"):
+                    if p["relative"]:  # 是否相对xpath
+                        if relativeXPath == "":  # 相对xpath有时候就是元素本身，不需要二次查找
+                            element = loopElement
+                        else:
+                            # 如果字串里有//即子孙查找，则不动语句
+                            if relativeXPath.find("//") >= 0:
+                                # full_path = "(" + parentPath + \
+                                #     relativeXPath + ")" + \
+                                #     "[" + str(index + 1) + "]"
                                 full_path = "(" + parentPath + ")" + \
                                             "[" + str(index + 1) + "]" + \
-                                            relativeXPath + content_type
-                            else:  # 如果是id()这种形式，不需要包parentPath
-                                full_path = xpath
-                            try:
-                                content = pageHTML.xpath(full_path)
-                            except:
-                                content = []
-                        # 如果是id()这种形式，不需要包/html/body
-                        elif not relativeXPath.startswith("/"):
-                            try:
-                                content = loopElementHTML.xpath(xpath)
-                            except:
-                                content = []
-                        else:
-                            content = loopElementHTML.xpath(
-                                "/html/body/" + loopElementHTML[0][0].tag + xpath)
+                                            relativeXPath
+                                element = self.browser.find_element(
+                                    By.XPATH, full_path, iframe=p["iframe"])
+                            else:
+                                element = loopElement.find_element(By.XPATH,
+                                                                   relativeXPath[1:])
                     else:
-                        # 如果是id()或(//div)[1]这种形式，不需要包/html/body
-                        if xpath.find("/body") < 0 and xpath.startswith("/"):
-                            xpath = "/html/body" + xpath
-                        content = pageHTML.xpath(xpath)
-                    if len(content) > 0:
-                        # html = etree.tostring(content[0], encoding='utf-8').decode('utf-8')
-                        # 拼接所有文本内容并去掉两边的空白
-                        content = ' '.join(result.strip()
-                                           for result in content if result.strip())
-                        if p["nodeType"] == 2 or p["nodeType"] == 4:
-                            base_url = self.browser.current_url
-                            # 合并链接相对路径为绝对路径
-                            content = urljoin(base_url, content)
-                    else:
+                        element = self.browser.find_element(
+                            By.XPATH, relativeXPath, iframe=p["iframe"])
+                except (
+                NoSuchElementException, InvalidSelectorException, StaleElementReferenceException) as e:  # 找不到元素的时候，使用默认值
+                    # print_and_log(p)
+                    try:
                         content = p["default"]
+                    except Exception as e:
+                        content = ""
+                    self.outputParameters[p["name"]] = content
+                    try:
                         if not self.dataNotFoundKeys[p["name"]]:
                             print_and_log(
                                 'Element %s not found with parameter name %s when extracting data, use default, this error will only show once' % (
@@ -348,134 +420,125 @@ def getData(self, param, loopElement, isInLoop=True, parentPath="", index=0):
                                 "提取数据操作时，字段名 %s 对应XPath %s 未找到，使用默认值，本字段将不再重复报错" % (
                                     p["name"], relativeXPath))
                             self.dataNotFoundKeys[p["name"]] = True
-                except Exception as e:
-                    if not self.dataNotFoundKeys[p["name"]]:
-                        print_and_log(
-                            'Element %s not found with parameter name %s when extracting data, use default, this error will only show once' % (
-                                relativeXPath, p["name"]))
-                        print_and_log(
-                            "提取数据操作时，字段名 %s 对应XPath %s 未找到（请查看原因，如是否翻页太快页面元素未加载出来），使用默认值，本字段将不再重复报错" % (
-                                p["name"], relativeXPath))
-                        self.dataNotFoundKeys[p["name"]] = True
-                try:
-                    self.outputParameters[p["name"]] = content
-                except:
-                    self.outputParameters[p["name"]] = p["default"]
-        # 对于不能优化的操作，使用selenium执行
-        for p in param["params"]:
-            if not p["optimizable"]:
-                # 如果有默认值
-                if p.get("exec", '') != '':
-                    output = execute_exec_code(self, p["exec"], p['name'])
-                    self.outputParameters[p['name']] = output
+                    except:
+                        pass
                     continue
-                content = ""
-                relativeXPath = replace_field_values(
-                    p["relativeXPath"], self.outputParameters, self)
-                if not (p["contentType"] == 5 or p["contentType"] == 6):  # 如果不是页面标题或URL，去找元素
+                except TimeoutException:  # 超时的时候设置超时值
+                    print_and_log(
+                        'Time out after set seconds when getting data')
                     try:
-                        # relativeXPath = relativeXPath.lower()
-                        # relativeXPath = lowercase_tags_in_xpath(relativeXPath)
-                        if p["relative"]:  # 是否相对xpath
-                            if relativeXPath == "":  # 相对xpath有时候就是元素本身，不需要二次查找
-                                element = loopElement
-                            else:
-                                # 如果字串里有//即子孙查找，则不动语句
-                                if relativeXPath.find("//") >= 0:
-                                    # full_path = "(" + parentPath + \
-                                    #     relativeXPath + ")" + \
-                                    #     "[" + str(index + 1) + "]"
-                                    full_path = "(" + parentPath + ")" + \
-                                                "[" + str(index + 1) + "]" + \
-                                                relativeXPath
-                                    element = self.browser.find_element(
-                                        By.XPATH, full_path, iframe=p["iframe"])
-                                else:
-                                    element = loopElement.find_element(By.XPATH,
-                                                                       relativeXPath[1:])
+                        self.browser.execute_script('window.stop()')
+                    except:
+                        pass
+                    if p["relative"]:  # 是否相对xpath
+                        if relativeXPath == "":  # 相对xpath有时候就是元素本身，不需要二次查找
+                            element = loopElement
                         else:
-                            element = self.browser.find_element(
-                                By.XPATH, relativeXPath, iframe=p["iframe"])
-                    except (
-                    NoSuchElementException, InvalidSelectorException, StaleElementReferenceException) as e:  # 找不到元素的时候，使用默认值
-                        # print_and_log(p)
-                        try:
-                            content = p["default"]
-                        except Exception as e:
-                            content = ""
-                        self.outputParameters[p["name"]] = content
-                        try:
-                            if not self.dataNotFoundKeys[p["name"]]:
-                                print_and_log(
-                                    'Element %s not found with parameter name %s when extracting data, use default, this error will only show once' % (
-                                        relativeXPath, p["name"]))
-                                print_and_log(
-                                    "提取数据操作时，字段名 %s 对应XPath %s 未找到，使用默认值，本字段将不再重复报错" % (
-                                        p["name"], relativeXPath))
-                                self.dataNotFoundKeys[p["name"]] = True
-                        except:
-                            pass
-                        continue
-                    except TimeoutException:  # 超时的时候设置超时值
-                        print_and_log(
-                            'Time out after set seconds when getting data')
-                        try:
-                            self.browser.execute_script('window.stop()')
-                        except:
-                            pass
-                        if p["relative"]:  # 是否相对xpath
-                            if relativeXPath == "":  # 相对xpath有时候就是元素本身，不需要二次查找
-                                element = loopElement
-                            else:
-                                element = loopElement.find_element(By.XPATH,
-                                                                   relativeXPath[1:])
-                        else:
-                            element = self.browser.find_element(
-                                By.XPATH, relativeXPath, iframe=p["iframe"])
-                        # rt.end()
-                else:
-                    element = self.browser.find_element(
-                        By.XPATH, "//body", iframe=p["iframe"])
+                            element = loopElement.find_element(By.XPATH,
+                                                               relativeXPath[1:])
+                    else:
+                        element = self.browser.find_element(
+                            By.XPATH, relativeXPath, iframe=p["iframe"])
+                    # rt.end()
+            else:
+                element = self.browser.find_element(
+                    By.XPATH, "//body", iframe=p["iframe"])
+            try:
+                execute_code(
+                    2, p["beforeJS"], p["beforeJSWaitTime"], element, iframe=p["iframe"])  # 执行前置js
+                content = self.get_content(p, element)
+            except StaleElementReferenceException:  # 发生找不到元素的异常后，等待几秒重新查找
+                self.recordLog(
+                    'StaleElementReferenceException: ' + relativeXPath)
+                time.sleep(3)
                 try:
-                    execute_code(
-                        2, p["beforeJS"], p["beforeJSWaitTime"], element, iframe=p["iframe"])  # 执行前置js
+                    if p["relative"]:  # 是否相对xpath
+                        if relativeXPath == "":  # 相对xpath有时候就是元素本身，不需要二次查找
+                            element = loopElement
+                            self.recordLog(
+                                'StaleElementReferenceException: loopElement')
+                        else:
+                            element = loopElement.find_element(By.XPATH,
+                                                               relativeXPath[1:])
+                            self.recordLog(
+                                'StaleElementReferenceException: loopElement+relativeXPath')
+                    else:
+                        element = self.browser.find_element(
+                            By.XPATH, relativeXPath, iframe=p["iframe"])
+                        self.recordLog(
+                            'StaleElementReferenceException: relativeXPath')
                     content = self.get_content(p, element)
-                except StaleElementReferenceException:  # 发生找不到元素的异常后，等待几秒重新查找
+                except StaleElementReferenceException:
                     self.recordLog(
                         'StaleElementReferenceException: ' + relativeXPath)
-                    time.sleep(3)
-                    try:
-                        if p["relative"]:  # 是否相对xpath
-                            if relativeXPath == "":  # 相对xpath有时候就是元素本身，不需要二次查找
-                                element = loopElement
-                                self.recordLog(
-                                    'StaleElementReferenceException: loopElement')
-                            else:
-                                element = loopElement.find_element(By.XPATH,
-                                                                   relativeXPath[1:])
-                                self.recordLog(
-                                    'StaleElementReferenceException: loopElement+relativeXPath')
-                        else:
-                            element = self.browser.find_element(
-                                By.XPATH, relativeXPath, iframe=p["iframe"])
-                            self.recordLog(
-                                'StaleElementReferenceException: relativeXPath')
-                        content = self.get_content(p, element)
-                    except StaleElementReferenceException:
-                        self.recordLog(
-                            'StaleElementReferenceException: ' + relativeXPath)
-                        continue  # 再出现类似问题直接跳过
-                self.outputParameters[p["name"]] = content
-                execute_code(
-                    2, p["afterJS"], p["afterJSWaitTime"], element, iframe=p["iframe"])  # 执行后置JS
+                    continue  # 再出现类似问题直接跳过
+            self.outputParameters[p["name"]] = content
+            execute_code(
+                2, p["afterJS"], p["afterJSWaitTime"], element, iframe=p["iframe"])  # 执行后置JS
 
-        # 生成一些公共参数
-        self.outputParameters['SourceUrl'] = self.links
+    # 生成一些公共参数
+    self.outputParameters['SourceUrl'] = self.links
 
 
-        if param["recordASField"] > 0 and param["newLine"]:
-            line = new_line(self.outputParameters,
-                            self.maxViewLength, self.outputParametersRecord)
-            self.OUTPUT.append(line)
+    if param["recordASField"] > 0 and param["newLine"]:
+        line = new_line(self.outputParameters,
+                        self.maxViewLength, self.outputParametersRecord)
+        self.OUTPUT.append(line)
 
 
+# 保存整个网页为markdown
+def save_page_as_md(self):
+    dir = 'D:\\tmp\\file0806\\'
+    file_path = dir + str(time.time()) + '_output.md'
+    # 获取 HTML 内容
+    page_html = self.browser.page_source
+
+    # 创建 HTML 到 Markdown 的转换器
+    h2t = html2text.HTML2Text()
+    h2t.ignore_links = False  # 保持链接
+    h2t.ignore_images = False  # 保持图片
+
+    # 将 HTML 转换为 Markdown
+    markdown_text = h2t.handle(page_html)
+
+    # 保存为 .md 文件
+    with open(file_path, 'w', encoding='utf-8') as md_file:
+        md_file.write(markdown_text)
+
+def save_page_as_pdf(self):
+    dir = 'D:\\tmp\\file0806\\'
+    file_path = dir + str(time.time()) + '_output.pdf'
+    # 获取 HTML 内容
+    page_html = self.browser.page_source
+    time.sleep(10)
+    pdfkit.from_string(page_html, file_path, options={"enable-local-file-access": ""})
+    print("save html as pdf: " + file_path)
+    time.sleep(20)
+
+def save_page_as_mhtml(self):
+    # time.sleep(20)
+
+    # 读取文件路径，没有则创建
+    if len(self.OUTPUT) > 0:
+        result = self.OUTPUT[0]
+    else:
+        return
+    parent_path = result['file_path']
+    if parent_path == '':
+        parent_path = 'D:\\tmp\\file0806_null\\'
+    if not os.path.exists(parent_path):
+        os.makedirs(parent_path)
+
+    # 读取文件名
+    name = result['page_name']
+    if name == '':
+        name = str(time.time())
+    name = name + '.mhtml'
+    file_path = parent_path + '\\' + name
+    if not os.path.exists(os.path.dirname(file_path)):
+        os.makedirs(os.path.dirname(file_path))
+
+    res = self.browser.execute_cdp_cmd('Page.captureSnapshot', {})
+    with open(file_path, 'w', newline='') as sf:
+        sf.write(res['data'])
+    print("save html to mhtml success! file: " + file_path)

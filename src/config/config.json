@@ -17,5 +17,7 @@
     "server_address": "http://localhost:8074",
     "keyboard": false,
     "pause_key": "p",
-    "version": "0.6.0"
+    "version": "0.6.0",
+
+    "certification_url": "http://localhost:5002"
 }

@@ -146,6 +146,7 @@ def executeNode(self, nodeId, loopValue="", loopPath="", index=0):
         elif node["option"] == 1:  # 打开网页操作
             # if not (nodeId == 1 and self.service["cloudflare"] == 1):
             openPage(self, node["parameters"], loopValue)
+            time.sleep(40)
         elif node["option"] == 2:  # 点击元素
             clickElement(self, node["parameters"], loopValue, loopPath, index)
         elif node["option"] == 3:  # 提取数据

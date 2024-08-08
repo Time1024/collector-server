@@ -1,4 +1,6 @@
+import json
 
+import requests
 from selenium.webdriver.support.ui import Select
 from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
 from selenium.common.exceptions import TimeoutException
@@ -246,6 +248,7 @@ def openPage(self, param, loopValue):
             # 使用 execute_script() 方法修改 window.navigator.webdriver 的值
             self.browser.execute_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
             self.browser.get(url)
+
             if param["cookies"] != "":
                 self.browser.delete_all_cookies()  # 清除所有已有cookie
                 cookies = param["cookies"].split('\n')
@@ -254,6 +257,41 @@ def openPage(self, param, loopValue):
                     cookie_dict = {'name': name, 'value': value}
                     # 加载 cookie
                     self.browser.add_cookie(cookie_dict)
+
+            if 1==1:
+                json_data = {
+                    'render_tool': 'selenium',
+                    'web_name': 'geekbang',
+                    'username': '18516611375'
+                }
+
+                response = requests.post(self.config['certification_url'] + '/get_storage_state', json=json_data)
+
+                if response.status_code != 200:
+                    print('Status Code:', response.status_code)
+
+                resp = response.json()
+                storage_state = json.loads(resp)
+                local_storage = storage_state['local_storage']
+                session_storage = storage_state['session_storage']
+                # 注入 Local Storage 和 Session Storage
+                self.browser.execute_script("""
+                    var localStorageData = arguments[0];
+                    var sessionStorageData = arguments[1];
+                    for (var key in localStorageData) {
+                        if (localStorageData.hasOwnProperty(key)) {
+                            localStorage.setItem(key, localStorageData[key]);
+                        }
+                    }
+                    for (var key in sessionStorageData) {
+                        if (sessionStorageData.hasOwnProperty(key)) {
+                            sessionStorage.setItem(key, sessionStorageData[key]);
+                        }
+                    }
+                """, local_storage, session_storage)
+
+                # 刷新页面以应用存储数据
+                self.browser.refresh()
             print_and_log('加载页面|Loading page: ' + url)
         except TimeoutException:
             print_and_log(

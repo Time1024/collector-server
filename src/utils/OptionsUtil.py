@@ -25,6 +25,9 @@ def set_options_value(options):
     ua = UserAgent()
     options.add_argument(f"user-agent={ua.random}")
 
+    # 设置浏览器打印输出路径
+    # options.add_experimental_option("prefs", {'download.default.directory': "D:\\tmp\\file0806"})
+
 
 # 总结：
 # 0. 带Cookie需要用userdatadir
