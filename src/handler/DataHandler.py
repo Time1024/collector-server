@@ -7,6 +7,7 @@ from selenium.common.exceptions import TimeoutException
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from playwright.sync_api import TimeoutError
 import re
 import sys
 import time
@@ -404,7 +405,8 @@ def getData(self, param, loopElement, isInLoop=True, parentPath="", index=0):
                         element = self.browser.find_element(
                             By.XPATH, relativeXPath, iframe=p["iframe"])
                 except (
-                NoSuchElementException, InvalidSelectorException, StaleElementReferenceException) as e:  # 找不到元素的时候，使用默认值
+                NoSuchElementException, InvalidSelectorException, StaleElementReferenceException,
+                ValueError) as e:  # 找不到元素的时候，使用默认值
                     # print_and_log(p)
                     try:
                         content = p["default"]
@@ -423,7 +425,7 @@ def getData(self, param, loopElement, isInLoop=True, parentPath="", index=0):
                     except:
                         pass
                     continue
-                except TimeoutException:  # 超时的时候设置超时值
+                except (TimeoutException, TimeoutError) as e:  # 超时的时候设置超时值
                     print_and_log(
                         'Time out after set seconds when getting data')
                     try:
@@ -447,7 +449,7 @@ def getData(self, param, loopElement, isInLoop=True, parentPath="", index=0):
                 execute_code(
                     2, p["beforeJS"], p["beforeJSWaitTime"], element, iframe=p["iframe"])  # 执行前置js
                 content = self.get_content(p, element)
-            except StaleElementReferenceException:  # 发生找不到元素的异常后，等待几秒重新查找
+            except (StaleElementReferenceException, ValueError):  # 发生找不到元素的异常后，等待几秒重新查找
                 self.recordLog(
                     'StaleElementReferenceException: ' + relativeXPath)
                 time.sleep(3)
