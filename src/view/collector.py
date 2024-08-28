@@ -11,6 +11,7 @@ from selenium.webdriver.chrome.service import Service
 import sys
 from multiprocessing import freeze_support
 
+from src.handler.browser.myPlaywright import MyPlaywright
 from src.service.BrowserThread import BrowserThread
 from src.utils.KeyboardMonitor import monitor_keyboard
 from src.utils.OptionsUtil import *
@@ -104,19 +105,23 @@ def collector():
             add_argument_for_options(options, id, service)
 
             # 根据服务信息中的浏览器类型创建对应的浏览器实例
-            try:
-                browser = service["browser"]
-            except:
-                browser = "chrome"
-            if browser == "chrome":
-                selenium_service = Service(executable_path=driver_path)
-                browser_t = MyChrome(service=selenium_service, options=options)
+            if service['render_type'] == 'selenium':
+                try:
+                    browser = service["browser"]
+                except:
+                    browser = "chrome"
+                if browser == "chrome":
+                    selenium_service = Service(executable_path=driver_path)
+                    browser_t = MyChrome(service=selenium_service, options=options)
+            else:
+                browser_t = MyPlaywright()
+                browser_t.start_browser(headless=False, args=options)
 
         # 创建并启动浏览器线程
         event = Event()
         event.set()
         thread = BrowserThread(browser_t, id, service,
-                               c.version, event, c.saved_file_name, config=c, option=tmp_options[i])
+                               c.version, event, c.saved_file_name, config=c, option=tmp_options[i], render_type=service['render_type'])
         print("Thread with Task id: ", id, " is created")
         threads.append(thread)
         thread.start()

@@ -7,6 +7,7 @@ from selenium.common.exceptions import TimeoutException
 from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from playwright.sync_api import TimeoutError
 import re
 import sys
 import time
@@ -14,6 +15,7 @@ from multiprocessing import freeze_support
 import pdfkit
 import random
 
+from .ElementHandler import get_content
 from ..config.kafka.kafka_producer import sendMsg
 from ..utils.CodeUtil import execute_code, execute_exec_code
 from ..utils.LogUtil import print_and_log
@@ -405,7 +407,8 @@ def getData(self, param, loopElement, isInLoop=True, parentPath="", index=0):
                         element = self.browser.find_element(
                             By.XPATH, relativeXPath, iframe=p["iframe"])
                 except (
-                NoSuchElementException, InvalidSelectorException, StaleElementReferenceException) as e:  # 找不到元素的时候，使用默认值
+                NoSuchElementException, InvalidSelectorException, StaleElementReferenceException,
+                ValueError) as e:  # 找不到元素的时候，使用默认值
                     # print_and_log(p)
                     try:
                         content = p["default"]
@@ -424,7 +427,7 @@ def getData(self, param, loopElement, isInLoop=True, parentPath="", index=0):
                     except:
                         pass
                     continue
-                except TimeoutException:  # 超时的时候设置超时值
+                except (TimeoutException, TimeoutError) as e:  # 超时的时候设置超时值
                     print_and_log(
                         'Time out after set seconds when getting data')
                     try:
@@ -447,8 +450,8 @@ def getData(self, param, loopElement, isInLoop=True, parentPath="", index=0):
             try:
                 execute_code(
                     2, p["beforeJS"], p["beforeJSWaitTime"], element, iframe=p["iframe"])  # 执行前置js
-                content = self.get_content(p, element)
-            except StaleElementReferenceException:  # 发生找不到元素的异常后，等待几秒重新查找
+                content = get_content(p, element)
+            except (StaleElementReferenceException, ValueError):  # 发生找不到元素的异常后，等待几秒重新查找
                 self.recordLog(
                     'StaleElementReferenceException: ' + relativeXPath)
                 time.sleep(3)
@@ -468,8 +471,8 @@ def getData(self, param, loopElement, isInLoop=True, parentPath="", index=0):
                             By.XPATH, relativeXPath, iframe=p["iframe"])
                         self.recordLog(
                             'StaleElementReferenceException: relativeXPath')
-                    content = self.get_content(p, element)
-                except StaleElementReferenceException:
+                    content = get_content(p, element)
+                except (StaleElementReferenceException, ValueError):
                     self.recordLog(
                         'StaleElementReferenceException: ' + relativeXPath)
                     continue  # 再出现类似问题直接跳过

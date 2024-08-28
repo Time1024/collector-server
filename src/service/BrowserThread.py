@@ -40,7 +40,7 @@ desired_capabilities["pageLoadStrategy"] = "none"
 
 
 class BrowserThread(Thread):
-    def __init__(self, browser_t, id, service, version, event, saveName, config, option):
+    def __init__(self, browser_t, id, service, version, event, saveName, config, option, render_type):
         """
         初始化函数，用于创建一个新的任务实例。
 
@@ -62,6 +62,7 @@ class BrowserThread(Thread):
         except:
             self.log = True
 
+        self.render_type = render_type
         # 初始化浏览器和其他基本设置
         self.browser = browser_t
         self.option = option
@@ -138,7 +139,10 @@ class BrowserThread(Thread):
             })
         """
         })
-        WebDriverWait(self.browser, 10)
+
+        if self.render_type == 'selenium':
+            WebDriverWait(self.browser, 10)
+
         self.browser.command_executor._commands["send_command"] = ("POST", '/session/$sessionId/chromium/send_command')
         path = os.path.join(os.path.abspath("../"), "src\\Data", "Task_" + str(id), saveName, "files")
         self.paramss = {'cmd': 'Page.setDownloadBehavior', 'params': {'behavior': 'allow', 'downloadPath': path}}
