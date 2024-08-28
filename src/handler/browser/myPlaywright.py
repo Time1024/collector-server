@@ -57,7 +57,7 @@ class MyPlaywright:
             print(f"Exception while finding element: {e}")
         return None
 
-    def find_element(self, selector, iframe=False):
+    def find_element(self, by=None, selector=None, iframe=False):
         """
         查找页面中的单个元素。
 
@@ -101,7 +101,7 @@ class MyPlaywright:
             print(f"Exception while finding elements: {e}")
         return []
 
-    def find_elements(self, selector, iframe=False):
+    def find_elements(self, by=None, selector=None, iframe=False):
         """
         查找页面中的多个元素。
 

@@ -14,6 +14,7 @@ import time
 from multiprocessing import freeze_support
 import pdfkit
 
+from .ElementHandler import get_content
 from ..config.kafka.kafka_producer import sendMsg
 from ..utils.CodeUtil import execute_code, execute_exec_code
 from ..utils.LogUtil import print_and_log
@@ -448,7 +449,7 @@ def getData(self, param, loopElement, isInLoop=True, parentPath="", index=0):
             try:
                 execute_code(
                     2, p["beforeJS"], p["beforeJSWaitTime"], element, iframe=p["iframe"])  # 执行前置js
-                content = self.get_content(p, element)
+                content = get_content(p, element)
             except (StaleElementReferenceException, ValueError):  # 发生找不到元素的异常后，等待几秒重新查找
                 self.recordLog(
                     'StaleElementReferenceException: ' + relativeXPath)
@@ -469,8 +470,8 @@ def getData(self, param, loopElement, isInLoop=True, parentPath="", index=0):
                             By.XPATH, relativeXPath, iframe=p["iframe"])
                         self.recordLog(
                             'StaleElementReferenceException: relativeXPath')
-                    content = self.get_content(p, element)
-                except StaleElementReferenceException:
+                    content = get_content(p, element)
+                except (StaleElementReferenceException, ValueError):
                     self.recordLog(
                         'StaleElementReferenceException: ' + relativeXPath)
                     continue  # 再出现类似问题直接跳过
