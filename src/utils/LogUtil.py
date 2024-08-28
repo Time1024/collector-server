@@ -31,6 +31,7 @@ logs = io.StringIO()
 def recordLog(self, *args, **kwargs):
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")
     print(now + ":", *args, file=logs, **kwargs)
+    print(now + ":", *args, **kwargs)
 
 def print_and_log(self, *args, **kwargs):
         now = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")

@@ -12,6 +12,7 @@ import sys
 import time
 from multiprocessing import freeze_support
 import pdfkit
+import random
 
 from ..config.kafka.kafka_producer import sendMsg
 from ..utils.CodeUtil import execute_code, execute_exec_code
@@ -516,8 +517,6 @@ def save_page_as_pdf(self):
     time.sleep(20)
 
 def save_page_as_mhtml(self):
-    # time.sleep(20)
-
     # 读取文件路径，没有则创建
     if len(self.OUTPUT) > 0:
         result = self.OUTPUT[0]
@@ -529,16 +528,27 @@ def save_page_as_mhtml(self):
     if not os.path.exists(parent_path):
         os.makedirs(parent_path)
 
+    if result['course_name'] == 'AI 大模型项目落地实战':
+        return
+
     # 读取文件名
     name = result['page_name']
     if name == '':
         name = str(time.time())
     name = name + '.mhtml'
+    name = (name.replace('/', "").replace('\\', "")
+            .replace('|', '')).replace('  ', ' ')
     file_path = parent_path + '\\' + name
     if not os.path.exists(os.path.dirname(file_path)):
         os.makedirs(os.path.dirname(file_path))
 
     res = self.browser.execute_cdp_cmd('Page.captureSnapshot', {})
-    with open(file_path, 'w', newline='') as sf:
-        sf.write(res['data'])
+    try:
+        with open(file_path, 'w', newline='') as sf:
+            sf.write(res['data'])
+    except Exception as e:
+        print(e)
     print("save html to mhtml success! file: " + file_path)
+
+    random_number = random.randint(0, 10)
+    time.sleep(random_number)

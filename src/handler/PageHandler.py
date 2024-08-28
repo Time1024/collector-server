@@ -258,7 +258,7 @@ def openPage(self, param, loopValue):
                     # 加载 cookie
                     self.browser.add_cookie(cookie_dict)
 
-            if 1==1:
+            if 1==2:
                 json_data = {
                     'render_tool': 'selenium',
                     'web_name': 'geekbang',

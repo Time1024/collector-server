@@ -146,7 +146,7 @@ def executeNode(self, nodeId, loopValue="", loopPath="", index=0):
         elif node["option"] == 1:  # 打开网页操作
             # if not (nodeId == 1 and self.service["cloudflare"] == 1):
             openPage(self, node["parameters"], loopValue)
-            time.sleep(40)
+            time.sleep(20)
         elif node["option"] == 2:  # 点击元素
             clickElement(self, node["parameters"], loopValue, loopPath, index)
         elif node["option"] == 3:  # 提取数据
@@ -266,11 +266,18 @@ def judgeExecute(self, node, loopElement, clickPath="", index=0):
                 if code > 0:
                     executeBranchId = i
                     break
+            elif tType == 101:
+                code = execute_exec_code(self, cnode["parameters"]["code"], 'output')
+                if code < 0:
+                    print("skip course: " + self.outputParameters['course_name'])
+                    executeBranchId = i
+                    break
         if executeBranchId != 0:
             executeNode(self, executeBranchId, loopElement, clickPath, index)
         else:
             recordLog(
                 "判断条件内所有条件分支的条件都不满足|None of the conditions in the judgment condition are met")
+            print("判断条件内所有条件分支的条件都不满足|None of the conditions in the judgment condition are met")
 
 def loopExecute(self, node, loopValue, clickPath="", index=0):
     time.sleep(0.1)  # 第一次执行循环的时候强制等待1秒

@@ -144,7 +144,11 @@ def execute_code(self, codeMode, code, max_wait_time, element=None, iframe=False
 
 
 def execute_exec_code(self, code, output):
-    local_vars = {'params': self.outputParameters, 'time': time, 'datetime': datetime}
-    exec(code, globals(), local_vars)
-    value = local_vars.get(output, '')
+    global value
+    try:
+        local_vars = {'params': self.outputParameters, 'time': time, 'datetime': datetime}
+        exec(code, globals(), local_vars)
+        value = local_vars.get(output, '')
+    except Exception as e:
+        print(e)
     return value
