@@ -14,8 +14,9 @@ import time
 from multiprocessing import freeze_support
 
 from .PageHandler import scrollDown
+from ..const.const import SELENIUM
 from ..utils.CodeUtil import execute_code
-from ..utils.LogUtil import print_and_log, recordLog
+from ..utils.LogUtil import recordLog, recordLog
 from ..utils.StringUtil import *
 from ..utils.DownLoadUtil import download_image
 from ..utils.HtmlUtil import extract_text_from_html
@@ -66,13 +67,14 @@ def moveToElement(self, param, loopElement=None, loopPath="", index=0):
             ActionChains(self.browser).move_to_element(element).perform()
             # recordLog("移动到元素|Move to element:", path)
         except:
-            print_and_log("移动鼠标到元素失败:", xpath)
-            print_and_log("Failed to move mouse to element:", xpath)
+            recordLog("移动鼠标到元素失败:", xpath)
+            recordLog("Failed to move mouse to element:", xpath)
     except:
-        print_and_log("找不到元素:", xpath)
-        print_and_log("Cannot find element:", xpath)
+        recordLog("找不到元素:", xpath)
+        recordLog("Cannot find element:", xpath)
 
 def clickElement(self, param, loopElement=None, clickPath="", index=0):
+        global element
         try:
             maxWaitTime = int(param["maxWaitTime"])
         except:
@@ -111,10 +113,10 @@ def clickElement(self, param, loopElement=None, clickPath="", index=0):
                 execute_code(2, param["beforeJS"],
                                   param["beforeJSWaitTime"], element, iframe=param["iframe"])
         except:
-            print_and_log("Cannot find element:" +
+            recordLog("Cannot find element:" +
                                path + ", please try to set the wait time before executing this operation")
-            print_and_log("找不到要点击的元素:" + path + "，请尝试在执行此操作前设置等待时间")
-        tempHandleNum = len(self.browser.window_handles)  # 记录之前的窗口位置
+            recordLog("找不到要点击的元素:" + path + "，请尝试在执行此操作前设置等待时间")
+        tempHandleNum = len(self.browser.window_handles())  # 记录之前的窗口位置
         try:
             click_way = int(param["clickWay"])
         except:
@@ -137,42 +139,46 @@ def clickElement(self, param, loopElement=None, clickPath="", index=0):
                 script = "document.elementFromPoint(" + str(x) + "," + str(y) + ").click();"
                 self.browser.execute_script(script)
             elif click_way == 0:  # 用selenium的点击方法
-                try:
-                    actions = ActionChains(self.browser)  # 实例化一个action对象
-                    if newTab == 1:  # 在新标签页打开
-                        # Ctrl + Click
-                        actions.key_down(Keys.CONTROL).click(element).key_up(Keys.CONTROL).perform()
-                    else:
-                        actions.click(element).perform()
-                except Exception as e:
-                    self.browser.execute_script("arguments[0].scrollIntoView();", element)
+                if self.render_type == SELENIUM:
                     try:
                         actions = ActionChains(self.browser)  # 实例化一个action对象
-                        actions.click(element).perform()
+                        if newTab == 1:  # 在新标签页打开
+                            # Ctrl + Click
+                            actions.key_down(Keys.CONTROL).click(element).key_up(Keys.CONTROL).perform()
+                        else:
+                            actions.click(element).perform()
                     except Exception as e:
-                        print_and_log(f"Selenium点击元素{path}失败，将尝试使用JavaScript点击")
-                        print_and_log(f"Failed to click element {path} with Selenium, will try to click with JavaScript")
-                        script = 'var result = document.evaluate(`' + path + \
-                            '`, document, null, XPathResult.ANY_TYPE, null);for(let i=0;i<arguments[0];i++){result.iterateNext();} result.iterateNext().click();'
-                        self.browser.execute_script(script, str(index))  # 用js的点击方法
+                        self.browser.execute_script("arguments[0].scrollIntoView();", element)
+                        try:
+                            actions = ActionChains(self.browser)  # 实例化一个action对象
+                            actions.click(element).perform()
+                        except Exception as e:
+                            recordLog(f"Selenium点击元素{path}失败，将尝试使用JavaScript点击")
+                            recordLog(f"Failed to click element {path} with Selenium, will try to click with JavaScript")
+                            script = 'var result = document.evaluate(`' + path + \
+                                '`, document, null, XPathResult.ANY_TYPE, null);for(let i=0;i<arguments[0];i++){result.iterateNext();} result.iterateNext().click();'
+                            self.browser.execute_script(script, str(index))  # 用js的点击方法
+                else:
+                    self.browser.click_element(element=element)
+
             elif click_way == 1:  # 用js的点击方法
                 script = 'var result = document.evaluate(`' + path + \
                          '`, document, null, XPathResult.ANY_TYPE, null);for(let i=0;i<arguments[0];i++){result.iterateNext();} result.iterateNext().click();'
                 self.browser.execute_script(script, str(index))  # 用js的点击方法
             recordLog("点击元素|Click element: " + path)
         except TimeoutException:
-            print_and_log(
+            recordLog(
                 'Time out after set seconds when loading clicked page')
             try:
                 self.browser.execute_script('window.stop()')
             except:
                 pass
         except Exception as e:
-            print_and_log(
-                "点击元素失败:" + path, "，请尝试将点击类型改为JavaScript点击后重试。")
-            print_and_log("Failed to click element:" + path,
+            # recordLog(
+            #     "点击元素失败:" + path, "，请尝试将点击类型改为JavaScript点击后重试。")
+            recordLog("Failed to click element:" + path,
                                ", please try to change the click type to JavaScript Click.")
-            print_and_log(e)
+            recordLog(e)
 
         # 弹窗处理
         if param["alertHandleType"] > 0:
@@ -182,12 +188,12 @@ def clickElement(self, param, loopElement=None, clickPath="", index=0):
                 alertHandleType = int(param["alertHandleType"])
                 if alertHandleType == 1:
                     alert.accept()
-                    print_and_log("已点击确认|Clicked OK")
+                    recordLog("已点击确认|Clicked OK")
                 elif alertHandleType == 2:
                     alert.dismiss()
-                    print_and_log("已点击取消|Clicked Cancel")
+                    recordLog("已点击取消|Clicked Cancel")
             except Exception as e:
-                print_and_log("找不到弹窗|Cannot find alert")
+                recordLog("找不到弹窗|Cannot find alert")
 
         # 点击后对该元素执行一段JavaScript代码
         try:
@@ -197,8 +203,8 @@ def clickElement(self, param, loopElement=None, clickPath="", index=0):
                 execute_code(2, param["afterJS"],
                                   param["afterJSWaitTime"], element, iframe=param["iframe"])
         except:
-            print_and_log("Cannot find element:" + path)
-            print_and_log("找不到要点击的元素:" + path + "，请尝试在执行此操作前设置等待时间")
+            recordLog("Cannot find element:" + path)
+            recordLog("找不到要点击的元素:" + path + "，请尝试在执行此操作前设置等待时间")
         waitTime = float(param["wait"]) + 0.01  # 点击之后等待
         try:
             waitType = int(param["waitType"])
@@ -223,7 +229,7 @@ def clickElement(self, param, loopElement=None, clickPath="", index=0):
                 self.history["index"] = self.browser.execute_script(
                     "return history.length")
             except Exception as e:
-                print_and_log("History Length Error")
+                recordLog("History Length Error")
                 self.history["index"] = 0
         else:
             try:
@@ -238,7 +244,7 @@ def clickElement(self, param, loopElement=None, clickPath="", index=0):
                     "return history.length")
                 # 如果打开了新窗口，切换到新窗口
             except Exception as e:
-                print_and_log("History Length Error")
+                recordLog("History Length Error")
                 self.history["index"] = 0
         scrollDown(self, param)  # 根据参数配置向下滚动
 
@@ -357,9 +363,9 @@ def get_content(self, p, element):
                 # content = pytesseract.image_to_string(image,  lang='chi_sim+eng')
             except Exception as e:
                 # try:
-                #     print_and_log(e)
-                #     print_and_log("识别中文失败，尝试只识别英文")
-                #     print_and_log("Failed to recognize Chinese, try to recognize English only")
+                #     recordLog(e)
+                #     recordLog("识别中文失败，尝试只识别英文")
+                #     recordLog("Failed to recognize Chinese, try to recognize English only")
                 #     screenshot = element.screenshot_as_png
                 #     screenshot_stream = io.BytesIO(screenshot)
                 #     # 使用Pillow库打开截图，并转换为灰度图像
@@ -368,20 +374,20 @@ def get_content(self, p, element):
                 #     # content = pytesseract.image_to_string(image,  lang='eng')
                 # except Exception as e:
                 content = "OCR Error"
-                print_and_log(e)
+                recordLog(e)
                 # if sys.platform == "win32":
-                #     print_and_log("要使用OCR识别功能，你需要安装Tesseract-OCR并将其添加到环境变量PATH中（添加后需重启EasySpider）：https://blog.csdn.net/u010454030/article/details/80515501")
-                #     print_and_log("\nhttps://www.bilibili.com/video/BV1GP411y7u4/")
+                #     recordLog("要使用OCR识别功能，你需要安装Tesseract-OCR并将其添加到环境变量PATH中（添加后需重启EasySpider）：https://blog.csdn.net/u010454030/article/details/80515501")
+                #     recordLog("\nhttps://www.bilibili.com/video/BV1GP411y7u4/")
                 # elif sys.platform == "darwin":
-                #     print_and_log(
+                #     recordLog(
                 #         "注意以上错误，要使用OCR识别功能，你需要安装Tesseract-OCR并将其添加到环境变量PATH中（添加后需重启EasySpider）：https://zhuanlan.zhihu.com/p/146044810")
                 # elif sys.platform == "linux":
-                #     print_and_log(
+                #     recordLog(
                 #         "注意以上错误，要使用OCR识别功能，你需要安装Tesseract-OCR并将其添加到环境变量PATH中（添加后需重启EasySpider）：https://zhuanlan.zhihu.com/p/420259031")
                 # else:
-                #     print_and_log("注意以上错误，要使用OCR识别功能，你需要安装Tesseract-OCR并将其添加到环境变量PATH中（添加后需重启EasySpider）：https://blog.csdn.net/u010454030/article/details/80515501")
-                #     print_and_log("\nhttps://www.bilibili.com/video/BV1GP411y7u4/")
-                # print_and_log("To use OCR, You need to install Tesseract-OCR and add it to the environment variable PATH (need to restart EasySpider after you put in PATH): https://tesseract-ocr.github.io/tessdoc/Installation.html")
+                #     recordLog("注意以上错误，要使用OCR识别功能，你需要安装Tesseract-OCR并将其添加到环境变量PATH中（添加后需重启EasySpider）：https://blog.csdn.net/u010454030/article/details/80515501")
+                #     recordLog("\nhttps://www.bilibili.com/video/BV1GP411y7u4/")
+                # recordLog("To use OCR, You need to install Tesseract-OCR and add it to the environment variable PATH (need to restart EasySpider after you put in PATH): https://tesseract-ocr.github.io/tessdoc/Installation.html")
         elif p["contentType"] == 9:
             content = execute_code(
                 2, p["JS"], p["JSWaitTime"], element, iframe=p["iframe"])

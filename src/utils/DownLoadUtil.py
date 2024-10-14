@@ -56,8 +56,8 @@ def download_image(browser, url, save_directory, element=None):
         # 保存图片到本地
         with open(save_path, 'wb') as file:
             file.write(image_data)
-        browser.print_and_log("图片已成功下载到:", save_path)
-        browser.print_and_log(
+        browser.recordLog("图片已成功下载到:", save_path)
+        browser.recordLog(
             "The image has been successfully downloaded to:", save_path)
     elif is_valid_url(url):
         try:
@@ -81,12 +81,12 @@ def download_image(browser, url, save_directory, element=None):
                 # 保存图片到本地
                 with open(save_path, 'wb') as file:
                     file.write(response.content)
-                browser.print_and_log("图片已成功下载到:", save_path)
-                browser.print_and_log(
+                browser.recordLog("图片已成功下载到:", save_path)
+                browser.recordLog(
                     "The image has been successfully downloaded to:", save_path)
             else:
-                # browser.print_and_log(f"直接下载图片失败，状态码为:{response.status_code}，尝试使用Selenium下载图片...")
-                # browser.print_and_log(
+                # browser.recordLog(f"直接下载图片失败，状态码为:{response.status_code}，尝试使用Selenium下载图片...")
+                # browser.recordLog(
                     # f"Failed to download image directly, status code is: {response.status_code}, try to download image using Selenium...")
                 JS = "var xhr = new XMLHttpRequest(); xhr.open('GET', '" + url +"', true); xhr.responseType = 'blob'; xhr.onload = function() {var reader = new FileReader(); reader.readAsDataURL(xhr.response); reader.onloadend = function() { var base64data = reader.result;}}; xhr.send();"""
                 base64data = browser.browser.execute_script(JS)
@@ -94,23 +94,23 @@ def download_image(browser, url, save_directory, element=None):
                     image_data = base64data.b64decode(base64data.split(",")[1])
                     with open(save_path, 'wb') as file:
                         file.write(image_data)
-                    browser.print_and_log("图片已成功下载到:", save_path)
-                    browser.print_and_log(
+                    browser.recordLog("图片已成功下载到:", save_path)
+                    browser.recordLog(
                         "The image has been successfully downloaded to:", save_path)
                 else:
-                    browser.print_and_log("下载图片失败，只能使用元素截图功能下载图片。")
-                    browser.print_and_log("Failed to download image, can only download image using element screenshot function.")
+                    browser.recordLog("下载图片失败，只能使用元素截图功能下载图片。")
+                    browser.recordLog("Failed to download image, can only download image using element screenshot function.")
                     # 使用元素截图功能下载图片
                     try:
                         element.screenshot(save_path)
-                        browser.print_and_log("图片截图已保存到:", save_path)
-                        browser.print_and_log(
+                        browser.recordLog("图片截图已保存到:", save_path)
+                        browser.recordLog(
                             "The image screenshot has been saved to:", save_path)
                     except Exception as e:
-                        browser.print_and_log("下载图片失败|Error downloading image: ", e)
+                        browser.recordLog("下载图片失败|Error downloading image: ", e)
         except Exception as e:
-            browser.print_and_log("下载图片失败|Error downloading image: ", e)
+            browser.recordLog("下载图片失败|Error downloading image: ", e)
     else:
-        browser.print_and_log("下载图片失败，请检查此图片链接是否有效:", url)
-        browser.print_and_log(
+        browser.recordLog("下载图片失败，请检查此图片链接是否有效:", url)
+        browser.recordLog(
             "Failed to download image, please check if this image link is valid:", url)

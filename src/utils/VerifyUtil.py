@@ -1,6 +1,9 @@
 from urllib.parse import urlparse
 import os
 
+from src.utils.LogUtil import recordLog
+
+
 def detect_optimizable(param, ignoreWaitElement=True, waitElement=""):
     try:
         splitLine = param["splitLine"]
@@ -34,12 +37,11 @@ def is_valid_url(url):
 def check_job_exists(service, id):
     isExists = True
     try:
-        print("Task Name:", service["name"])
-        # print("任务名称:", service["name"])
+        recordLog("Task Name:" + service["name"])
+        # recordLog("任务名称:", service["name"])
     except:
-        print(
+        recordLog(
             f"Cannot find Task with id: {str(id)}, please check whether {str(id)}.json exists in the 'execution_instances' folder.")
-        print(f"未找到id为{str(id)}的任务，请检查'execution_instances'文件夹中是否存在{str(id)}.json文件。")
         isExists = False
     return isExists
 
@@ -59,7 +61,7 @@ def check_data_dir(options):
 
     # 针对打包后路径的配置
     elif os.path.exists(os.getcwd() + "/EasySpider/resources"):
-        print("Finding chromedriver in EasySpider",
+        recordLog("Finding chromedriver in EasySpider",
               os.getcwd() + "/EasySpider")
 
         options.binary_location = os.path.join(
@@ -68,12 +70,12 @@ def check_data_dir(options):
             os.getcwd(), "ExecuteStage/src/third_tools/chromedriver_win64.exe")
 
         # 打印Chrome和Chrome驱动的路径
-        print("Chrome location:", options.binary_location)
-        print("Chromedriver location:", driver_path)
+        recordLog("Chrome location:", options.binary_location)
+        recordLog("Chromedriver location:", driver_path)
 
     # 针对开发环境中的配置
     elif os.path.exists(os.getcwd() + "/../ElectronJS"):
-        print("Finding chromedriver in EasySpider",
+        recordLog("Finding chromedriver in EasySpider",
               os.getcwd() + "/ElectronJS")
         options.binary_location = "../ElectronJS/chrome_win64/chrome.exe"
         driver_path = "../ElectronJS/chrome_win64/chromedriver_win64.exe"
@@ -85,3 +87,19 @@ def check_data_dir(options):
         options.add_extension(os.path.join(third_tools_dir, "XPathHelper.crx"))
 
     return driver_path
+
+
+def set_plugin_path(options):
+    # 获取当前脚本的绝对路径
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    # 获取父目录的绝对路径
+    parent_dir = os.path.dirname(current_dir)
+    # 拼接路径
+    third_tools_dir = os.path.join(parent_dir, "third_tools")
+    path = os.path.join(third_tools_dir, "XPathHelper.crx")
+    # options["pluginPath"] = third_tools_dir
+    options.append(f"--load-extension={path}")
+    return options
+
+
+

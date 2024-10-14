@@ -7,6 +7,11 @@ import shutil
 import string
 import random
 from fake_useragent import UserAgent
+from minio import Minio
+from minio.error import S3Error
+
+from src.const.const import MINIO, LOCAL
+from src.utils.LogUtil import recordLog
 
 
 def set_options_value(options):
@@ -49,7 +54,7 @@ def load_config_from_json(configFile):
     return config
 
 
-def init_tmp_options(c, options, tmp_options, absolute_user_data_folder):
+def copy_user_data(c, options, tmp_options, absolute_user_data_folder):
     for id in c.ids:
         tmp_options.append({"options": copy.deepcopy(options), "tmp_user_data_folder": ""})
 
@@ -99,19 +104,39 @@ def init_tmp_options(c, options, tmp_options, absolute_user_data_folder):
 
 
 def get_job_service(c, id):
-    if c.read_type == "remote":
-        print("remote")
-        content = requests.get(
-            c.server_address + "/queryExecutionInstance?id=" + str(id))
-        service = json.loads(content.text)  # 加载远程服务信息
-    else:
-        print("local")
+    render_type = c['collector']['render_type']
+    if render_type == MINIO:
+        client = Minio(
+            endpoint=c['task']['minio']['endpoint'],
+            access_key=c['task']['minio']['access_key'],
+            secret_key=c['task']['minio']['secret_key'],
+            secure=c['task']['minio']['use_ssl']
+        )
+
+        try:
+            response = client.get_object(c['task']['minio']['bucket_name'], str(id)+".json")
+
+            file_data = response.read().decode('utf-8')
+            service = json.loads(file_data)
+
+            response.close()
+            response.release_conn()
+        except S3Error as e:
+            recordLog(f"Error occurred: {e}")
+        recordLog("from minio read task, task id: " + str(id))
+    elif render_type == LOCAL:
         # local_folder = os.path.join(os.getcwd(), "Task")
         local_folder = "D:\\Codes\\Spider\\EasySpider\\EasySpider-master\\ElectronJS\out\\tasks\\"
         file_path = os.path.join(local_folder, str(id) + ".json")
         with open(file_path, 'r', encoding='utf-8') as f:
             content = f.read()
             service = json.loads(content)  # 加载本地服务信息
+        recordLog("from local file read task, task id: " + str(id))
+    else:
+        # content = requests.get(c['task']['remote_address'] + "/queryExecutionInstance?id=" + str(id))
+        content = requests.get(c['task']['remote_address'] + "/queryTask?id=" + str(id))
+        service = json.loads(content.text)  # 加载远程服务信息
+        recordLog("from remote api read task, task id: " + str(id))
 
     return service
 

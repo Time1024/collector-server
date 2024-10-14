@@ -2,6 +2,9 @@
 import time
 from pynput.keyboard import Listener
 
+from src.utils.LogUtil import recordLog
+
+
 def on_press_creator(press_time, event):
     def on_press(key):
         try:
@@ -66,12 +69,10 @@ def monitor_keyboard(c, service, event):
     press_time = {"duration": 0, "is_pressed": False, "pause_key": pause_key}
 
     # 打印提示信息，告知用户如何暂停和恢复任务
-    print("\n\n----------------------------------")
-    print(
-        "正在运行任务，长按键盘" + pause_key + "键可暂停任务的执行以便手工操作浏览器如输入验证码；如果想恢复任务的执行，请再次长按" + pause_key + "键。")
-    print(
+    print("\n----------------------------------")
+    recordLog(
         "Running Task, long press '" + pause_key + "' to pause the Task for manual operation of the browser such as entering the verification code; If you want to resume the execution of the Task, please long press '" + pause_key + "' again.")
-    print("----------------------------------\n\n")
+    print("----------------------------------\n")
 
     # 使用pykeyboard监听器监听键盘输入，实现任务的暂停和继续
     # try:

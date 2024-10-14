@@ -2,7 +2,7 @@ import platform
 
 from flask import Blueprint, request, Response
 
-from src.config.config import load_config
+from src.config.loadConfig import load_config
 from src.handler.browser.myChrome import MyChrome
 from threading import Event
 from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
@@ -44,7 +44,7 @@ if __name__ == '__main__':
 
     # 初始化临时选项列表
     tmp_options = []
-    init_tmp_options(c, options, tmp_options, absolute_user_data_folder)
+    # init_tmp_options(c, options, tmp_options, absolute_user_data_folder)
 
     # 创建并启动多个浏览器线程，每个线程负责处理一个任务
     threads = []

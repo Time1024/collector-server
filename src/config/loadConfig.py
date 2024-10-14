@@ -1,7 +1,6 @@
 import json
-import logging
 import os
-from urllib.parse import quote_plus as urlquote
+import yaml
 
 from commandline_config import Config
 
@@ -56,17 +55,9 @@ class BaseConfig:
 
 def load_config():
     current_dir = os.path.dirname(os.path.abspath(__file__))
-    bootstrap_config = os.path.join(current_dir, 'config.json')
-    config = json.load(open(bootstrap_config))
-    # 初始化配置并打印
-    c = Config(config)
-    return c
+    config_path = os.path.join(current_dir, 'config.yml')
 
+    with open(config_path, 'r', encoding='utf-8') as file:
+        yaml_data = yaml.safe_load(file)
 
-def load_bootstrap_config():
-    current_dir = os.path.dirname(os.path.abspath(__file__))
-    bootstrap_config = os.path.join(current_dir, 'bootstrap_config.json')
-    config = json.load(open(bootstrap_config))
-    # 初始化配置并打印
-    c = Config(config)
-    return c
+    return yaml_data

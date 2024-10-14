@@ -7,7 +7,7 @@ import time
 from selenium.webdriver.common.by import By
 
 from src.utils.DateUtil import set_current_date, break_by_date
-from src.utils.LogUtil import recordLog, print_and_log
+from src.utils.LogUtil import recordLog, recordLog
 from src.utils.StringUtil import replace_field_values
 
 
@@ -71,7 +71,7 @@ def execute_code(self, codeMode, code, max_wait_time, element=None, iframe=False
                 self.browser.iframe_env = True
                 break
             except:
-                print_and_log("Iframe switch failed")
+                recordLog("Iframe switch failed")
     elif not iframe and self.browser.iframe_env == True:
         self.browser.switch_to.default_content()
         self.browser.iframe_env = False
@@ -102,7 +102,7 @@ def execute_code(self, codeMode, code, max_wait_time, element=None, iframe=False
             output = exec(code)
             recordLog("执行下面的代码:" + code)
         except Exception as e:
-            print_and_log("执行下面的代码时出错:" + code, "，错误为：", e)
+            recordLog("执行下面的代码时出错:" + code, "，错误为：", e)
     elif int(codeMode) == 100:
         try:
             output = execute_exec_code(self, code, 'output')
@@ -111,7 +111,7 @@ def execute_code(self, codeMode, code, max_wait_time, element=None, iframe=False
                 self.outputParameters={}
             recordLog("执行下面的代码:" + code)
         except Exception as e:
-            print_and_log("执行下面的代码时出错:" + code, "，错误为：", e)
+            recordLog("执行下面的代码时出错:" + code, "，错误为：", e)
     elif int(codeMode) == 6:
         try:
             # new code
@@ -122,24 +122,24 @@ def execute_code(self, codeMode, code, max_wait_time, element=None, iframe=False
             print("code: " + str(code) + ", output: " + str(output) + ", input date:" + self.outputParameters["date"])
             recordLog("获得下面的代码返回值:" + code)
         except Exception as e:
-            print_and_log("获得下面的代码返回值时出错:" + code, "，错误为：", e)
+            recordLog("获得下面的代码返回值时出错:" + code, "，错误为：", e)
     elif int(codeMode) == 1:
         recordLog("Execute System Call:" + code)
         try:
             output = subprocess.run(
                 code, capture_output=True, text=True, timeout=max_wait_time, shell=True)
             output = output.stdout
-            print_and_log(output)
+            recordLog(output)
         except subprocess.TimeoutExpired:
             recordLog("Command timed out")
         except Exception as e:
-            print_and_log(e)
+            recordLog(e)
             recordLog("Command execution failed")
     try:
         output = str(output)
     except:
         output = "无法转换为字符串|Unable to convert to string"
-        print_and_log(output)
+        recordLog(output)
     return output
 
 
@@ -150,5 +150,5 @@ def execute_exec_code(self, code, output):
         exec(code, globals(), local_vars)
         value = local_vars.get(output, '')
     except Exception as e:
-        print(e)
+        recordLog(e)
     return value

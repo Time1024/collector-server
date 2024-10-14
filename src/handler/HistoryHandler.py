@@ -1,6 +1,9 @@
 import time
 from selenium.webdriver.common.by import By
 
+from src.utils.LogUtil import recordLog
+
+
 def handleHistory2(self, node, xpath, thisHistoryURL, thisHistoryLength, index, element=None, elements=None):
     if self.history["index"] != thisHistoryLength and self.history[
         "handle"] == self.browser.current_window_handle:  # 如果执行完一次循环之后历史记录发生了变化，注意当前页面的判断
@@ -58,8 +61,7 @@ def handleHistory(self, node, xpath, thisHandle, thisHistoryURL, thisHistoryLeng
                     if self.browser.current_window_handle == thisHandle:
                         break
             except Exception as e:
-                self.print_and_log("关闭标签页发生错误：", e)
-                self.print_and_log(
+                recordLog(
                     "Error occurred while closing tab: ", e)
         if self.history["index"] != thisHistoryLength and self.history["handle"] == self.browser.current_window_handle:  # 如果执行完一次循环之后历史记录发生了变化，注意当前页面的判断
             difference = thisHistoryLength - self.history["index"]  # 计算历史记录变化差值

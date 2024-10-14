@@ -59,7 +59,7 @@ def customOperation(self, node, loopValue, loopPath, index):
                     codeMode, code, max_wait_time, element, iframe=params["iframe"])
             except:
                 output = ""
-                print_and_log("JavaScript execution failed")
+                recordLog("JavaScript execution failed")
         elif codeMode == 3:
             self.BREAK = True
             recordLog("跳出循环|Break the loop")
@@ -68,11 +68,11 @@ def customOperation(self, node, loopValue, loopPath, index):
             recordLog("跳过本次循环|Skip this loop")
         elif codeMode == 7:  # 暂停程序执行
             self.event.clear()
-            print_and_log(
+            recordLog(
                 f"根据设置的自定义操作，任务已暂停，长按{self.service['pauseKey']}键继续执行...|Task paused according to custom operation, long press '{self.service['pauseKey']}' to continue...")
         elif codeMode == 8:  # 刷新页面
             self.browser.refresh()
-            print_and_log("根据设置的自定义操作，任务已刷新页面|Task refreshed page according to custom operation")
+            recordLog("根据设置的自定义操作，任务已刷新页面|Task refreshed page according to custom operation")
         elif codeMode == 9:  # 发送邮件
             send_email(node["parameters"]["emailConfig"])
         elif codeMode == 10: # 清空所有字段值
@@ -82,23 +82,23 @@ def customOperation(self, node, loopValue, loopPath, index):
                             self.maxViewLength, self.outputParametersRecord)
             self.OUTPUT.append(line)
         elif codeMode == 12: # 退出程序
-            print_and_log("根据设置的自定义操作，任务已退出|Task exited according to custom operation")
+            recordLog("根据设置的自定义操作，任务已退出|Task exited according to custom operation")
             saveData(self, exit=True)
             self.browser.quit()
-            print_and_log("正在清理临时用户目录……|Cleaning up temporary user directory...")
+            recordLog("正在清理临时用户目录……|Cleaning up temporary user directory...")
             try:
                 shutil.rmtree(self.option["tmp_user_data_folder"])
             except:
                 pass
-            print_and_log("清理完成！|Clean up completed!")
+            recordLog("清理完成！|Clean up completed!")
             os._exit(0)
         else:  # 0 1 5 6
             output = execute_code(self, 
                 codeMode, code, max_wait_time, iframe=params["iframe"])
         recordASField = bool(params["recordASField"])
         # if recordASField:
-        # print_and_log("操作<" + node["title"] + ">的返回值为：" + output)
-        # print_and_log("The return value of operation <" + node["title"] + "> is: " + output)
+        # recordLog("操作<" + node["title"] + ">的返回值为：" + output)
+        # recordLog("The return value of operation <" + node["title"] + "> is: " + output)
         self.outputParameters[node["title"]] = output
         if recordASField and params["newLine"]:
             line = new_line(self.outputParameters,
@@ -117,8 +117,8 @@ def executeNode(self, nodeId, loopValue="", loopPath="", index=0):
                 node["parameters"]["waitElement"], self.outputParameters, self)
             waitElementTime = float(node["parameters"]["waitElementTime"])
             waitElementIframeIndex = node["parameters"]["waitElementIframeIndex"]
-            print_and_log("等待元素出现:", waitElement)
-            print_and_log(
+            recordLog("等待元素出现:", waitElement)
+            recordLog(
                 "Waiting for element to appear:", waitElement)
             if waitElementIframeIndex > 0:
                 iframes = self.browser.find_elements(
@@ -132,12 +132,12 @@ def executeNode(self, nodeId, loopValue="", loopPath="", index=0):
                 self.browser.switch_to.default_content()
     except Exception as e:
         if waitElement != "":
-            print_and_log("等待元素出现超时：", waitElement, "，将继续执行。")
-            print_and_log("Timeout waiting for element to appear:",
+            recordLog("等待元素出现超时：", waitElement, "，将继续执行。")
+            recordLog("Timeout waiting for element to appear:",
                                waitElement, ", will continue to execute.")
             recordLog(e)
         recordLog("Wait element not found")
-    recordLog("执行节点|Execute node:", node["title"])
+    recordLog("执行节点|Execute node:" + node["title"])
     try:
         # 根据不同选项执行不同操作
         if node["option"] == 0 or node["option"] == 10:  # root操作,条件分支操作
@@ -146,7 +146,7 @@ def executeNode(self, nodeId, loopValue="", loopPath="", index=0):
         elif node["option"] == 1:  # 打开网页操作
             # if not (nodeId == 1 and self.service["cloudflare"] == 1):
             openPage(self, node["parameters"], loopValue)
-            time.sleep(20)
+            # time.sleep(20)
         elif node["option"] == 2:  # 点击元素
             clickElement(self, node["parameters"], loopValue, loopPath, index)
         elif node["option"] == 3:  # 提取数据
@@ -157,8 +157,8 @@ def executeNode(self, nodeId, loopValue="", loopPath="", index=0):
                 saveData(self)
             else:
                 # self.getDataStep += 1
-                print_and_log("跳过第" + str(self.totalSteps) + "次提取数据。")
-                print_and_log(
+                recordLog("跳过第" + str(self.totalSteps) + "次提取数据。")
+                recordLog(
                     "Skip the " + str(self.totalSteps) + "th data extraction.")
             self.totalSteps += 1  # 总步数加一
         elif node["option"] == 4:  # 输入文字
@@ -175,8 +175,7 @@ def executeNode(self, nodeId, loopValue="", loopPath="", index=0):
         elif node["option"] == 9:  # 条件分支
             judgeExecute(self, node, loopValue, loopPath, index)
     except Exception as e:
-        print_and_log("执行节点<" + node["title"] + ">时出错，将继续执行，错误为：", e)
-        print_and_log("Error executing node <" + node["title"] + ">, will continue to execute, error is:", e)
+        recordLog("Error executing node <" + node["title"] + ">, will continue to execute, error is:", e)
 
     # 执行完之后进行等待
     if node["option"] != 0 and node["option"] != 2:  # 点击元素操作单独定义等待时间操作
@@ -344,11 +343,11 @@ def loopExecute(self, node, loopValue, clickPath="", index=0):
                         for exitElement in exitElements:
                             newBodyText += exitElement.text
                     except Exception as e:
-                        print_and_log(
+                        recordLog(
                             f"设定的退出循环元素：{node['parameters']['exitElement']}的文本无法获取，本次循环将不再检测元素文本是否变化，将会继续执行，为解决此问题，您可以修改检测元素文本不变的元素为其他元素，或者将循环次数设定为固定次数大于0的值。")
-                        print_and_log(
+                        recordLog(
                             f"The text of the exit loop element set: {node['parameters']['exitElement']} cannot be obtained, this loop will no longer check whether the text of the element has changed, and will continue to execute. To solve this problem, you can modify the element whose text does not change to other elements, or set the number of loops to a fixed number greater than 0.")
-                        print_and_log(e)
+                        recordLog(e)
                         exitElements = []
                         # newBodyText为随机文本，保证一直执行
                         newBodyText = str(random.random())
@@ -363,14 +362,14 @@ def loopExecute(self, node, loopValue, clickPath="", index=0):
                             newBodyText += iframe_text
                             self.browser.switch_to.default_content()
                     if newBodyText == bodyText:  # 如果页面内容无变化
-                        print_and_log("页面已检测不到新内容，停止循环。")
-                        print_and_log(
+                        recordLog("页面已检测不到新内容，停止循环。")
+                        recordLog(
                             "No new content detected on the page, stop loop.")
                         finished = True
                         break
                     else:
-                        print_and_log("检测到页面变化，继续循环。")
-                        print_and_log(
+                        recordLog("检测到页面变化，继续循环。")
+                        recordLog(
                             "Page changed detected, continue loop.")
                         bodyText = newBodyText
                 xpath = replace_field_values(
@@ -390,9 +389,9 @@ def loopExecute(self, node, loopValue, clickPath="", index=0):
                 finished = True
             except NoSuchElementException:
                 # except:
-                print_and_log("Single loop element not found: ",
+                recordLog("Single loop element not found: ",
                                    xpath)
-                print_and_log("找不到要循环的单个元素: ", xpath)
+                recordLog("找不到要循环的单个元素: ", xpath)
                 for i in node["sequence"]:  # 不带点击元素的把剩余的如提取数据的操作执行一遍
                     if node["option"] != 2:
                         executeNode(self, 
@@ -401,8 +400,8 @@ def loopExecute(self, node, loopValue, clickPath="", index=0):
                 break  # 如果找不到元素，退出循环
             finally:
                 if not finished:
-                    print_and_log("\n\n-------Retrying-------\n\n")
-                    print_and_log("-------Retrying-------: ",
+                    recordLog("\n\n-------Retrying-------\n\n")
+                    recordLog("-------Retrying-------: ",
                                        node["parameters"]["xpath"])
                     for i in node["sequence"]:  # 不带点击元素的把剩余的如提取数据的操作执行一遍
                         if node["option"] != 2:
@@ -410,8 +409,8 @@ def loopExecute(self, node, loopValue, clickPath="", index=0):
                                 i, None, xpath, 0)
                     break  # 如果找不到元素，退出循环
             count = count + 1
-            print_and_log("Page: ", count)
-            # print_and_log(node["parameters"]["exitCount"], "-------")
+            recordLog("Page: ", count)
+            # recordLog(node["parameters"]["exitCount"], "-------")
             if node["parameters"]["exitCount"] == count:  # 如果达到设置的退出循环条件的话
                 break
             if int(node["parameters"]["breakMode"]) > 0:  # 如果设置了退出循环的脚本条件
@@ -430,22 +429,22 @@ def loopExecute(self, node, loopValue, clickPath="", index=0):
                                                   xpath, iframe=node["parameters"]["iframe"])
             # recordLog("循环元素|Loop element:", xpath)
             if len(elements) == 0:
-                print_and_log("Loop element not found: ",
+                recordLog("Loop element not found: ",
                                    xpath)
-                print_and_log("找不到循环元素：", xpath)
+                recordLog("找不到循环元素：", xpath)
             index = 0
             skipCount = node["parameters"]["skipCount"]
             while index < len(elements):
                 if index < skipCount:
                     index += 1
-                    print_and_log("跳过第" + str(index) + "个元素")
-                    print_and_log("Skip the " + str(index) + "th element")
+                    recordLog("跳过第" + str(index) + "个元素")
+                    recordLog("Skip the " + str(index) + "th element")
                     continue
                 try:
                     element = elements[index]
-                    element_text = element.text
+                    # element_text = element.text
                 except StaleElementReferenceException:  # 如果元素已经失效，重试
-                    print_and_log("元素已失效，重新获取元素|Element has expired, reacquiring element")
+                    recordLog("元素已失效，重新获取元素|Element has expired, reacquiring element")
                     elements = self.browser.find_elements(By.XPATH,
                                                           xpath, iframe=node["parameters"]["iframe"])
                     element = elements[index]
@@ -470,8 +469,8 @@ def loopExecute(self, node, loopValue, clickPath="", index=0):
                         break
                 index = index + 1
         except NoSuchElementException:
-            print_and_log("Loop element not found: ", xpath)
-            print_and_log("找不到循环元素：", xpath)
+            recordLog("Loop element not found: ", xpath)
+            recordLog("找不到循环元素：", xpath)
         except Exception as e:
             raise
     elif int(node["parameters"]["loopType"]) == 2:  # 固定元素列表
@@ -483,8 +482,8 @@ def loopExecute(self, node, loopValue, clickPath="", index=0):
         while index < len(paths):
             if index < skipCount:
                 index += 1
-                print_and_log("跳过第" + str(index) + "个元素")
-                print_and_log("Skip the " + str(index) + "th element")
+                recordLog("跳过第" + str(index) + "个元素")
+                recordLog("Skip the " + str(index) + "th element")
                 continue
             path = paths[index]
             try:
@@ -503,8 +502,8 @@ def loopExecute(self, node, loopValue, clickPath="", index=0):
                     break
                 index, element = handleHistory(self, node, path, thisHandle, thisHistoryURL, thisHistoryLength, index, element)
             except NoSuchElementException:
-                print_and_log("Loop element not found: ", path)
-                print_and_log("找不到循环元素：", path)
+                recordLog("Loop element not found: ", path)
+                recordLog("找不到循环元素：", path)
                 index += 1
                 continue  # 循环中找不到元素就略过操作
             except Exception as e:
@@ -528,8 +527,8 @@ def loopExecute(self, node, loopValue, clickPath="", index=0):
         for text in textList:
             if index < skipCount:
                 index += 1
-                print_and_log("跳过第" + str(index) + "个文本")
-                print_and_log("Skip the " + str(index) + "th text")
+                recordLog("跳过第" + str(index) + "个文本")
+                recordLog("Skip the " + str(index) + "th text")
                 continue
             text = replace_field_values(text, self.outputParameters, self)
             # recordLog("当前循环文本|Current loop text:", text)
@@ -562,8 +561,8 @@ def loopExecute(self, node, loopValue, clickPath="", index=0):
         for url in urlList:
             if index < skipCount:
                 index += 1
-                print_and_log("跳过第" + str(index) + "个网址")
-                print_and_log("Skip the " + str(index) + "th url")
+                recordLog("跳过第" + str(index) + "个网址")
+                recordLog("Skip the " + str(index) + "th url")
                 continue
             url = replace_field_values(url, self.outputParameters, self)
             # recordLog("当前循环网址|Current loop url:", url)

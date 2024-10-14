@@ -28,15 +28,8 @@ desired_capabilities["pageLoadStrategy"] = "none"
 
 logs = io.StringIO()
 
-def recordLog(self, *args, **kwargs):
-    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")
-    print(now + ":", *args, file=logs, **kwargs)
-    print(now + ":", *args, **kwargs)
+def recordLog(*args, **kwargs):
+    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    # print(now + ": ", *args, file=logs, **kwargs)
+    print(now + " ", *args, **kwargs)
 
-def print_and_log(self, *args, **kwargs):
-        now = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")
-        # 将内容打印到屏幕
-        print(*args, **kwargs)
-
-        # 将内容写入文件
-        print(now + ":", *args, file=logs, **kwargs)

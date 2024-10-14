@@ -1,0 +1,35 @@
+server:
+  port: 5001
+  version: "0.6.0"
+
+kafka:
+  addr: "192.168.1.31:9092"
+  topic: "report"
+  group: "test"
+  enable: true
+  auto_offset_reset: "latest"
+
+mysql:
+  host: "192.168.1.31"
+  port: 3306
+  user: "root"
+  password: "root"
+  database: "easy_spider"
+
+task:
+  read_type: "remote" # 读取任务json文件的方式：local，minio，remote
+  local_folder: "D:\\Documents\\Projects\\EasySpider\\ElectronJS\\user_data"  # 当read_type=local时填写
+  minio: # 当read_type=minio时填写
+    endpoint: "localhost:9000"
+    access_key: "minioadmin"
+    secret_key: "minioadmin"
+    bucket_name: "easy_spider"
+    use_ssl: false
+  saved_file_name: ""
+  remote_address: "http://192.168.1.31:8074" # 当read_type=remote时填写
+
+collector:
+  render_type: "selenium" # 渲染工具：selenium，playwright
+  headless: true # 是否无头启动浏览器
+  certification_url: "http://192.168.1.31:5002" # 需要获取用户登录信息时填写
+

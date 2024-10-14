@@ -1,15 +1,10 @@
 {
-    "webserver_address": "http://localhost",
-    "webserver_port": 8074,
-    "user_data_folder": "./user_data",
-    "debug": false,
     "topic": "report",
     "mysql_config_path": "./mysql_config.json",
     "absolute_user_data_folder": "D:\\Documents\\Projects\\EasySpider\\ElectronJS\\user_data",
 
-    "ids": [1],
+    "id": 1,
     "saved_file_name": "",
-    "user_data": false,
     "config_folder": "config/",
     "config_file_name": "config.json",
     "read_type": "local",
@@ -19,5 +14,7 @@
     "pause_key": "p",
     "version": "0.6.0",
 
-    "certification_url": "http://localhost:5002"
+    "certification_url": "http://localhost:5002",
+    "render_type2": "playwright",
+    "render_type": "selenium"
 }

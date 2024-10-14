@@ -1,12 +1,80 @@
+from typing import List
+
 from playwright.sync_api import sync_playwright
+
+from src.utils.LogUtil import recordLog
+
+
+def _handle_dialog(dialog):
+    # 打印警告框内容
+    recordLog(f"Alert message: {dialog.message}")
+    # 接受警告框
+    dialog.accept()  # 或者使用 dialog.dismiss() 来取消
+
+
+class SwitchTo:
+    def __init__(self, page, brower):
+        self.browser = brower
+        self.page = page
+
+    def window(self, window_handle):
+        # 在 Playwright 中，窗口由页面表示
+        for context in self.browser.contexts:
+            for page in context.pages:
+                # 假设 window_handle 是页面的 URL
+                if page == window_handle:
+                    self.page = page
+                    return
+        raise Exception("Window not found")
+
+    def default_content(self):
+        # 直接使用当前页面对象（Playwright 默认即为顶层内容）
+        return self.page
+
+    def switch_to_frame(self, frame_name_or_index):
+        # 根据名称或索引切换到指定的 iframe
+        if isinstance(frame_name_or_index, str):
+            # 根据 frame 名称查找
+            frame = self.page.frame(name=frame_name_or_index)
+        elif isinstance(frame_name_or_index, int):
+            # 根据索引查找
+            frames = self.page.frames
+            if 0 <= frame_name_or_index < len(frames):
+                frame = frames[frame_name_or_index]
+            else:
+                raise ValueError("Index out of range")
+        else:
+            raise ValueError("frame_name_or_index must be a string or an integer")
+
+        if frame:
+            self.page = frame  # 切换到指定的 frame
+            return self.page
+        else:
+            raise ValueError("Frame not found")
+
+    def alert(self):
+        # 等待并处理警告框
+        self.page.on('dialog', lambda dialog: _handle_dialog(dialog))
+
 
 class MyPlaywright:
 
-    def __init__(self):
+    def __init__(self, executable_path=None, headless=True, url=None, args=None):
+        self.switch_to = None
+        self.context = None
         self.browser = None
         self.page = None
+        self.iframe_env = False
+        self.browser_options = {
+            "headless": headless,  # 是否以无头模式启动
+            "args": args or [],  # 启动参数
+            "executable_path": executable_path  # 浏览器的可执行路径
+        }
+        self.url = url
+        # self.browser = sync_playwright().start().chromium.launch_persistent_context(args['pluginPath'], headless=headless)
+        # self.browser = sync_playwright().start().chromium.launch(**self.browser_options)
 
-    def start_browser(self, executable_path=None, headless=True, args=None):
+    def start_browser(self):
         """
         启动浏览器并创建新的页面。
 
@@ -14,17 +82,15 @@ class MyPlaywright:
         :param headless: 是否以无头模式启动，默认为 True。
         :param args: 启动参数的列表，默认为 None。
         """
-        with sync_playwright() as pw:
-            browser_options = {
-                "headless": headless,  # 是否以无头模式启动
-                "args": args or [],    # 启动参数
-                "executable_path": executable_path  # 浏览器的可执行路径
-            }
-
-            # 启动浏览器
-            self.browser = pw.chromium.launch(**browser_options)
-            # 创建一个新的页面
+        # 创建一个新的页面
+        try:
+            self.browser = sync_playwright().start().chromium.launch(**self.browser_options)
             self.page = self.browser.new_page()
+            self.page.goto(self.url)
+            self.switch_to = SwitchTo(page=self.page, brower=self.browser)
+        except Exception as e:
+            recordLog(f"Exception while starting browser: {e}")
+
 
     def close_browser(self):
         """
@@ -54,7 +120,7 @@ class MyPlaywright:
                 if element:
                     return element
         except Exception as e:
-            print(f"Exception while finding element: {e}")
+            recordLog(f"Exception while finding element: {e}")
         return None
 
     def find_element(self, by=None, selector=None, iframe=False):
@@ -69,12 +135,14 @@ class MyPlaywright:
             if iframe:
                 element = self.find_element_recursive(self.page, selector)
             else:
-                element = self.page.query_selector(selector)
+                # 等待页面加载完成
+                # self.page.wait_for_load_state("networkidle")
+                element = self.page.locator(f"xpath={selector}").first
             if not element:
                 raise Exception(f"Element {selector} not found")
             return element
         except Exception as e:
-            print(f"Exception while finding element: {e}")
+            recordLog(f"Exception while finding element: {e}")
             raise e
 
     def find_elements_recursive(self, page_or_frame, selector):
@@ -87,7 +155,8 @@ class MyPlaywright:
         """
         try:
             # 查找元素
-            elements = page_or_frame.query_selector_all(selector)
+            # elements = page_or_frame.query_selector_all(selector)
+            elements = page_or_frame.locator(f"xpath={selector}").all()
             if elements:
                 return elements
 
@@ -98,7 +167,7 @@ class MyPlaywright:
                 if elements:
                     return elements
         except Exception as e:
-            print(f"Exception while finding elements: {e}")
+            recordLog(f"Exception while finding elements: {e}")
         return []
 
     def find_elements(self, by=None, selector=None, iframe=False):
@@ -113,26 +182,105 @@ class MyPlaywright:
             if iframe:
                 elements = self.find_elements_recursive(self.page, selector)
             else:
-                elements = self.page.query_selector_all(selector)
+                elements = self.page.locator(f"xpath={selector}").all()
             return elements
         except Exception as e:
-            print(f"Exception while finding elements: {e}")
+            recordLog(f"Exception while finding elements: {e}")
             raise e
 
-# 示例用法
-def main():
-    my_pw = MyPlaywright()
-    my_pw.start_browser(
-        executable_path='/path/to/chrome',  # 如果需要指定浏览器路径
-        headless=False,  # 是否以无头模式启动
-        args=['--disable-gpu', '--no-sandbox']  # 启动参数
-    )
-    try:
-        my_pw.page.goto('http://example.com')
-        element = my_pw.find_element('selector')
-        elements = my_pw.find_elements('selector')
-    finally:
-        my_pw.close_browser()
+    def quit(self):
+        """
+        关闭浏览器。
+        """
+        if self.browser:
+            self.browser.close()
 
-if __name__ == "__main__":
-    main()
+    @property
+    def window_handles(self) -> List[str]:
+        contexts = self.browser.contexts
+        handles = []
+        for context in contexts:
+            # Get all pages in the current context
+            pages = context.pages
+            for page in pages:
+                handles.append(page)
+        return handles
+
+    @property
+    def current_window_handle(self) -> str:
+        # 获取当前激活的页面
+        # page = self.context.pages[-1] if self.context.pages else None
+
+        # 返回当前页面的唯一字符串标识符，可以是页面对象的 ID 或 URL
+        if self.page:
+            # 使用页面对象的 ID 来生成一个唯一的字符串标识符
+            return f"Page-{id(self.page)}"
+        else:
+            return "No active page"
+
+    @property
+    def current_url(self):
+        # 获取当前活动页面（通常是pages列表中的最后一个页面）
+        if self.context.pages:
+            return self.context.pages[-1].url
+        return None
+
+    def execute_script(self, script):
+        # 在页面上下文中执行 JavaScript 代码
+        return self.page.evaluate(script)
+
+    def refresh(self):
+        # 刷新当前页面
+        self.page.reload()
+
+    def set_script_timeout(self, timeout_ms):
+        # 设置脚本超时时间
+        self.page.set_default_timeout(timeout_ms)
+
+    def set_page_load_timeout(self, timeout_ms):
+        # 设置页面加载超时时间
+        self.page.set_default_timeout(timeout_ms)
+
+    @property
+    def page_source(self) -> str:
+        # 获取当前页面的 HTML 源代码
+        return self.page.content()
+
+
+    def set_window_size(self, width, height):
+        """
+        设置浏览器窗口大小。
+
+        :param width: 窗口宽度（像素）。
+        :param height: 窗口高度（像素）。
+        """
+        self.page.set_viewport_size({"width": width, "height": height})
+
+    def click_element(self, element, new_tab=False):
+        """
+        点击页面中的元素。
+
+        :param element: 要点击的元素。
+        :param new_tab: 是否在新标签页中打开。
+        """
+        try:
+            # 如果需要在新标签页打开，使用 Ctrl + Click
+            if new_tab:
+                with self.page.expect_popup() as popup_info:
+                    self.page.keyboard.down("Control")
+                    element.click()
+                    self.page.keyboard.up("Control")
+                popup_page = popup_info.value
+                return popup_page
+            else:
+                element.click()
+
+        except Exception:
+            # 如果普通点击失败，尝试滚动到视图中
+            self.page.evaluate("el => el.scrollIntoView()", element)
+            try:
+                element.click()
+            except Exception:
+                # 使用 JavaScript 直接点击
+                recordLog(f"Playwright点击元素失败，将尝试使用JavaScript点击")
+                self.page.evaluate("el => el.click()", element)

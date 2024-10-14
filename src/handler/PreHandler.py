@@ -1,6 +1,6 @@
 # 检测如果没有复杂的操作，优化提取数据流程
 from src.utils.HtmlUtil import lowercase_tags_in_xpath
-from src.utils.LogUtil import print_and_log
+from src.utils.LogUtil import recordLog
 from src.utils.VerifyUtil import detect_optimizable
 
 
@@ -41,7 +41,7 @@ def preprocess(procedure, task_version):
                 if task_version <= "0.3.5":
                     # 适配旧版本的任务，取消相对XPath的循环点击支持
                     node["parameters"]["xpath"] = ""
-                    print_and_log("您的任务版本号为" + task_version +
+                    recordLog("您的任务版本号为" + task_version +
                                        "，循环点击不支持相对XPath写法，已自动切换为纯循环的XPath")
         elif node["option"] == 3:  # 处理提取数据操作的节点
             node["parameters"]["recordASField"] = 0
@@ -77,9 +77,9 @@ def preprocess(procedure, task_version):
                     param["splitLine"] = 0
                 if param["contentType"] == 8:
                     # 提示关于ddddocr识别功能的使用信息
-                    print_and_log(
+                    recordLog(
                         "默认的ddddocr识别功能如果觉得不好用，可以自行修改源码get_content函数->contentType == 8的位置换成自己想要的OCR模型然后自己编译运行；或者可以先设置采集内容类型为“元素截图”把图片保存下来，然后用自定义操作调用自己写的程序，程序的功能是读取这个最新生成的图片，然后用好用的模型，如PaddleOCR把图片识别出来，然后把返回值返回给程序作为参数输出。")
-                    print_and_log(
+                    recordLog(
                         "If you think the default ddddocr function is not good enough, you can modify the source code get_content function -> contentType == 8 position to your own OCR model and then compile and run it; or you can first set the content type of the crawler to \"Element Screenshot\" to save the picture, and then call your own program with custom operations. The function of the program is to read the latest generated picture, then use a good model, such as PaddleOCR to recognize the picture, and then return the return value as a parameter output to the program.")
                 param["optimizable"] = detect_optimizable(param)
         elif node["option"] == 4:  # 处理输入文字操作的节点
@@ -101,7 +101,7 @@ def preprocess(procedure, task_version):
                 if task_version <= "0.3.5":
                     # 适配旧版本的任务，取消相对XPath的循环点击支持
                     node["parameters"]["xpath"] = ""
-                    print_and_log("您的任务版本号为" + task_version +
+                    recordLog("您的任务版本号为" + task_version +
                                        "，循环点击不支持相对XPath写法，已自动切换为纯循环的XPath")
         elif node["option"] == 8:  # 处理循环操作的节点
             try:
@@ -145,8 +145,8 @@ def preprocess(procedure, task_version):
                         node["parameters"]["quickExtractable"] = False
                         break
                 if node["parameters"]["quickExtractable"]:
-                    print_and_log("循环操作<" + node["title"] + ">可以快速提取数据")
-                    print_and_log("Loop operation <" + node["title"] + "> can extract data quickly")
+                    recordLog("循环操作<" + node["title"] + ">可以快速提取数据")
+                    recordLog("Loop operation <" + node["title"] + "> can extract data quickly")
                     try:
                         node["parameters"]["clear"] = procedure[node["sequence"][0]]["parameters"]["clear"]
                     except:
@@ -188,4 +188,4 @@ def preprocess(procedure, task_version):
                             "nodeType": param["nodeType"],
                             "default": param["default"],
                         })
-    print_and_log("预处理完成|Preprocess completed")
+    recordLog("预处理完成|Preprocess completed")
