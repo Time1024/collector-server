@@ -1,6 +1,7 @@
 from urllib.parse import urlparse
 import os
 
+from src.const.const import LINUX
 from src.utils.LogUtil import recordLog
 
 
@@ -46,7 +47,7 @@ def check_job_exists(service, id):
     return isExists
 
 
-def check_data_dir(options):
+def check_data_dir(options, deploy_os):
     driver_path = ""
     # 获取当前脚本的绝对路径
     current_dir = os.path.dirname(os.path.abspath(__file__))
@@ -59,28 +60,10 @@ def check_data_dir(options):
     if not os.path.exists(data_path):
         os.mkdir(data_path)
 
-    # 针对打包后路径的配置
-    elif os.path.exists(os.getcwd() + "/EasySpider/resources"):
-        recordLog("Finding chromedriver in EasySpider",
-              os.getcwd() + "/EasySpider")
-
-        options.binary_location = os.path.join(
-            os.getcwd(), "ExecuteStage/src/third_tools/chrome.exe")
-        driver_path = os.path.join(
-            os.getcwd(), "ExecuteStage/src/third_tools/chromedriver_win64.exe")
-
-        # 打印Chrome和Chrome驱动的路径
-        recordLog("Chrome location:", options.binary_location)
-        recordLog("Chromedriver location:", driver_path)
-
-    # 针对开发环境中的配置
-    elif os.path.exists(os.getcwd() + "/../ElectronJS"):
-        recordLog("Finding chromedriver in EasySpider",
-              os.getcwd() + "/ElectronJS")
-        options.binary_location = "../ElectronJS/chrome_win64/chrome.exe"
-        driver_path = "../ElectronJS/chrome_win64/chromedriver_win64.exe"
-
-    # 默认配置
+    if deploy_os == LINUX:
+        options.binary_location = os.path.join(third_tools_dir, "chrome.exe")
+        driver_path = os.path.join(third_tools_dir, "chromedriver_win64.exe")
+        options.add_extension(os.path.join(third_tools_dir, "XPathHelper.crx"))
     else:
         options.binary_location = os.path.join(third_tools_dir, "chrome.exe")
         driver_path = os.path.join(third_tools_dir, "chromedriver_win64.exe")

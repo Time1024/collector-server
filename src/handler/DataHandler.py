@@ -14,7 +14,7 @@ import pdfkit
 import random
 
 from .ElementHandler import get_content
-from ..config.kafka.kafka_producer import sendMsg
+from ..const.const import *
 from ..utils.CodeUtil import execute_code, execute_exec_code
 from ..utils.LogUtil import recordLog
 from ..utils.dataoutput.FileTypeOutput import *
@@ -113,23 +113,23 @@ def removeDuplicateData(self):
         if removeDuplicateData == 1:
             recordLog("正在去除重复数据，请稍后……")
             recordLog("Removing duplicate data, please wait...")
-            if self.outputFormat == "csv" or self.outputFormat == "txt" or self.outputFormat == "json" or self.outputFormat == "xlsx":
+            if self.outputFormat == CSV or self.outputFormat == TXT or self.outputFormat == JSON or self.outputFormat == XLSX:
                 file_name = "Data/Task_" + \
                             str(self.id) + "/" + self.saveName + \
                             '.' + self.outputFormat
-                if self.outputFormat == "csv" or self.outputFormat == "txt":
+                if self.outputFormat == CSV or self.outputFormat == TXT:
                     df = pd.read_csv(file_name)
                     df.drop_duplicates(inplace=True)
                     df.to_csv(file_name, index=False)
-                elif self.outputFormat == "xlsx":
+                elif self.outputFormat == XLSX:
                     df = pd.read_excel(file_name)
                     df.drop_duplicates(inplace=True)
                     df.to_excel(file_name, index=False)
-                elif self.outputFormat == "json":
+                elif self.outputFormat == JSON:
                     df = pd.read_json(file_name)
                     df.drop_duplicates(inplace=True)
                     df.to_json(file_name, orient="records", force_ascii=False)
-            elif self.outputFormat == "mysql":
+            elif self.outputFormat == MYSQL:
                 self.mysql.remove_duplicate_data()
             recordLog("去重完成。")
             recordLog("Duplicate data removed.")
@@ -150,31 +150,31 @@ def saveData(self, exit=False):
             #     file_obj.write(str(self.totalSteps + 1))
             #     file_obj.close()
             # 写入数据
-            if self.outputFormat == "csv" or self.outputFormat == "txt":
+            if self.outputFormat == CSV or self.outputFormat == TXT:
                 file_name = "Data/Task_" + \
                             str(self.id) + "/" + self.saveName + \
                             '.' + self.outputFormat
                 write_to_csv(file_name, self.OUTPUT,
                              self.outputParametersRecord)
-            elif self.outputFormat == "xlsx":
+            elif self.outputFormat == XLSX:
                 file_name = "Data/Task_" + \
                             str(self.id) + "/" + self.saveName + '.xlsx'
                 write_to_excel(
                     file_name, self.OUTPUT, self.outputParametersTypes, self.outputParametersRecord)
-            elif self.outputFormat == "json":
+            elif self.outputFormat == JSON:
                 file_name = "Data/Task_" + \
                             str(self.id) + "/" + self.saveName + '.json'
                 write_to_json(file_name, self.OUTPUT, self.outputParametersTypes,
                               self.outputParametersRecord, self.outputParameters.keys())
-            elif self.outputFormat == "mysql":
+            elif self.outputFormat == MYSQL:
                 self.mysql.write_to_mysql(
                     self.OUTPUT, self.outputParametersRecord, self.outputParametersTypes)
 
-            elif self.outputFormat == "mhtml":
+            elif self.outputFormat == MHTML:
                 # save_page_as_md(self)
                 # save_page_as_pdf(self)
                 save_page_as_mhtml(self)
-            elif self.outputFormat == "kafka":
+            elif self.outputFormat == KAFKA:
 
                 if self.topic == '':
                     self.topic = "defaultTopic"
@@ -186,7 +186,7 @@ def saveData(self, exit=False):
                     return
                 msg = json.dumps(result, ensure_ascii=False)
                 recordLog("kafka topic: " + self.topic + ", kafka msg: " + msg)
-                sendMsg(self.topic, msg)
+                self.kafkaProducer.sendMsg(self.topic, msg)
 
             self.OUTPUT = []
             self.logs.truncate(0)  # 清空日志

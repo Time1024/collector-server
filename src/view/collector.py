@@ -62,7 +62,7 @@ def collector():
         # 设置options
         set_options_value(options)
         # 检查并创建Data目录
-        driver_path = check_data_dir(options)
+        driver_path = check_data_dir(options, c['server']['deploy_os'])
         # 如果是无头模式，则添加无头参数
         if c['collector']['headless'] == True:
             recordLog("Headless mode")

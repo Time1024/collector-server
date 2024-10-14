@@ -1,8 +1,7 @@
-from kafka import KafkaProducer
-from kafka.errors import KafkaError
 import json
 
-from src.config.loadConfig import load_config
+from kafka import KafkaProducer
+from kafka.errors import KafkaError
 
 
 class MyKafkaProducer:
@@ -28,24 +27,8 @@ class MyKafkaProducer:
     # block until all async messages are sent
     # producer.flush()
 
-    def send(self, topic, msg):
+    def sendMsg(self, topic, msg):
         try:
             self.producer.send(topic, msg).add_callback(self.on_send_success).add_errback(self.on_send_error)
         except KafkaError as e:
             print("Failed to send message:", e)
-
-
-_producer = None
-
-
-def get_producer():
-    global _producer
-    if _producer is None:
-        config = load_config()
-        _producer = MyKafkaProducer(addr=config['kafka']['addr'])
-    return _producer
-
-
-def sendMsg(topic, msg):
-    producer = get_producer()
-    producer.send(topic, msg)

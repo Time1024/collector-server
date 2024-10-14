@@ -11,7 +11,8 @@ import sys
 import time
 from multiprocessing import freeze_support
 
-from ..const.const import SELENIUM
+from src.utils.dataoutput.kafka import MyKafkaProducer
+from ..const.const import *
 from ..handler.DataHandler import readFromExcel, saveData, removeDuplicateData
 from ..handler.ExecuteHandler import executeNode
 from ..handler.PreHandler import preprocess
@@ -194,7 +195,7 @@ class BrowserThread(Thread):
             self.dataWriteMode = 1
 
         # 处理数据输出文件的模式和存在性
-        if self.outputFormat == "csv" or self.outputFormat == "txt" or self.outputFormat == "xlsx" or self.outputFormat == "json":
+        if self.outputFormat == CSV or self.outputFormat == TXT or self.outputFormat == XLSX or self.outputFormat == JSON:
             if os.path.exists("Data/Task_" + str(self.id) + "/" + self.saveName + '.' + self.outputFormat):
                 if self.dataWriteMode == 2:
                     os.remove("Data/Task_" + str(self.id) + "/" + self.saveName + '.' + self.outputFormat)
@@ -208,16 +209,18 @@ class BrowserThread(Thread):
 
         # 初始化写入模式
         self.writeMode = 1  # 写入模式，0为新建，1为追加
-        if self.outputFormat == "csv" or self.outputFormat == "txt" or self.outputFormat == "xlsx":
+        if self.outputFormat == CSV or self.outputFormat == TXT or self.outputFormat == XLSX:
             if not os.path.exists("Data/Task_" + str(self.id) + "/" + self.saveName + '.' + self.outputFormat):
                 self.OUTPUT.append([])  # 添加表头
                 self.writeMode = 0
-        elif self.outputFormat == "json":
+        elif self.outputFormat == JSON:
             self.writeMode = 3  # JSON模式无需判断是否存在文件
-        elif self.outputFormat == "mysql":
-            self.mysql = myMySQL(config["mysql_config_path"])
+        elif self.outputFormat == MYSQL:
+            self.mysql = myMySQL()
             self.mysql.create_table(self.saveName, service["outputParameters"], remove_if_exists=self.dataWriteMode == 2)
             self.writeMode = 2
+        elif self.outputFormat == KAFKA:
+            self.kafkaProducer = MyKafkaProducer(addr=config['kafka']['addr'])
 
         # 记录写入模式
         if self.writeMode == 0:
@@ -252,12 +255,12 @@ class BrowserThread(Thread):
                         bool(param["recordASField"]))
                 except:
                     self.outputParametersRecord.append(True)
-                if self.outputFormat == "csv" or self.outputFormat == "txt" or self.outputFormat == "xlsx":
+                if self.outputFormat == CSV or self.outputFormat == TXT or self.outputFormat == XLSX:
                     if self.writeMode == 0:
                         # 当需要表头时打开注释
-                        # self.OUTPUT[0].append(param["name"])
+                        self.OUTPUT[0].append(param["name"])
                         # 这里不需要表头，所以赋空值
-                        self.OUTPUT = []
+                        # self.OUTPUT = []
 
         self.urlId = 0  # 全局记录变量
         preprocess(self.procedure, task_version)  # 预处理，优化提取数据流程
@@ -283,13 +286,12 @@ class BrowserThread(Thread):
         recordLog("执行完成！")
         saveData(self, exit=True)
         removeDuplicateData(self)
-        if self.outputFormat == "mysql":
+        if self.outputFormat == MYSQL:
             self.mysql.close()
         try:
             quitWaitTime = self.service["quitWaitTime"]
         except:
             quitWaitTime = 60
-        recordLog(f"任务执行完毕，将在{quitWaitTime}秒后自动退出浏览器并清理临时用户目录，等待时间可在保存任务对话框中设置。")
         recordLog(f"The Task is completed, the browser will exit automatically and the temporary user directory will be cleaned up after {quitWaitTime} seconds, the waiting time can be set in the save Task dialog.")
         time.sleep(quitWaitTime)
         self.browser.quit()
