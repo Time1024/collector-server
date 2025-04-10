@@ -2,7 +2,6 @@ import os
 from flask import Flask
 
 from src.app_init import init_plugs
-from src.config.loadConfig import BaseConfig
 from src.view import register_bps
 
 

@@ -61,13 +61,19 @@ def check_data_dir(options, deploy_os):
         os.mkdir(data_path)
 
     if deploy_os == LINUX:
-        options.binary_location = os.path.join(third_tools_dir, "chrome.exe")
-        driver_path = os.path.join(third_tools_dir, "chromedriver_win64.exe")
         options.add_extension(os.path.join(third_tools_dir, "XPathHelper.crx"))
+
+        third_tools_dir = os.path.join(third_tools_dir, "linux_driver")
+        driver_path = os.path.join(third_tools_dir, "chromedriver")
+
+        third_tools_dir = os.path.join(third_tools_dir, "chrome-linux")
+        options.binary_location = os.path.join(third_tools_dir, "chrome")
     else:
+        options.add_extension(os.path.join(third_tools_dir, "XPathHelper.crx"))
+
+        third_tools_dir = os.path.join(third_tools_dir, "windows_driver")
         options.binary_location = os.path.join(third_tools_dir, "chrome.exe")
         driver_path = os.path.join(third_tools_dir, "chromedriver_win64.exe")
-        options.add_extension(os.path.join(third_tools_dir, "XPathHelper.crx"))
 
     return driver_path
 

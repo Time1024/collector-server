@@ -6,4 +6,4 @@ app = create_app()
 if __name__ == '__main__':
     config = load_config()
     serverPort = config['server']['port']
-    app.run(port=serverPort)
+    app.run(host='0.0.0.0', port=serverPort)

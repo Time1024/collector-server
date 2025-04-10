@@ -1,7 +1,7 @@
 
 import os
 import subprocess
-from datetime import datetime
+from datetime import datetime, timedelta
 import time
 
 from selenium.webdriver.common.by import By
@@ -150,5 +150,6 @@ def execute_exec_code(self, code, output):
         exec(code, globals(), local_vars)
         value = local_vars.get(output, '')
     except Exception as e:
-        recordLog(e)
+        recordLog("执行下面的代码时出错:" + code, "，错误为：", e)
+        value = ""
     return value

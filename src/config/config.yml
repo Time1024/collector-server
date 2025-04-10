@@ -1,6 +1,7 @@
 server:
   port: 5001
   version: "0.6.0"
+  deploy_os2: "linux"
   deploy_os: "windows"
 
 kafka:
@@ -30,7 +31,8 @@ task:
   remote_address: "http://192.168.1.31:8074" # 当read_type=remote时填写
 
 collector:
+#  render_type: "playwright" # 渲染工具：selenium，playwright
   render_type: "selenium" # 渲染工具：selenium，playwright
-  headless: true # 是否无头启动浏览器
-  certification_url: "http://192.168.1.31:5002" # 需要获取用户登录信息时填写
+  headless: false # 是否无头启动浏览器
+  certification_url: "http://localhost:5002" # 需要获取用户登录信息时填写
 

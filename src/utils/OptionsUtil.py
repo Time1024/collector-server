@@ -10,11 +10,11 @@ from fake_useragent import UserAgent
 from minio import Minio
 from minio.error import S3Error
 
-from src.const.const import MINIO, LOCAL
+from src.const.const import MINIO, LOCAL, LINUX
 from src.utils.LogUtil import recordLog
 
 
-def set_options_value(options):
+def set_options_value(options, deploy_os):
     # 添加实验性选项，禁用自动化标志
     options.add_experimental_option(
         'excludeSwitches', ['enable-automation'])
@@ -28,7 +28,13 @@ def set_options_value(options):
     options.add_argument('-ignore -ssl-errors')
 
     ua = UserAgent()
-    options.add_argument(f"user-agent={ua.random}")
+    pc_ua = ua.random
+    while 'Mobile' in pc_ua:  # 如果是移动端的 User-Agent，则重新获取
+        pc_ua = ua.random
+    options.add_argument(f"user-agent={pc_ua}")
+
+    if deploy_os == LINUX:
+        options.add_argument('--no-sandbox')
 
     # 设置浏览器打印输出路径
     # options.add_experimental_option("prefs", {'download.default.directory': "D:\\tmp\\file0806"})
@@ -161,9 +167,9 @@ def add_argument_for_options(options, id, service):
     # url = service["links"]
     # options.add_argument("--url=" + url)
     # 模拟移动设备
-    try:
-        if service["environment"] == 1:
-            options.add_experimental_option(
-                'mobileEmulation', {'deviceName': 'iPhone X'})
-    except:
-        pass
+    # try:
+    #     if service["environment"] == 1:
+    #         options.add_experimental_option(
+    #             'mobileEmulation', {'deviceName': 'iPhone X'})
+    # except:
+    #     pass

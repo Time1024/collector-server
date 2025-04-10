@@ -283,9 +283,11 @@ def openPage(self, param, loopValue):
             parsed_url = urlparse(url)
             domain = parsed_url.netloc.split('.')
             web_name = ''
+            domainStr = ""
             # 提取域名部分
             if len(domain) > 2:
                 web_name = domain[-2]
+                domainStr = "." + domain[-2] + "." + domain[-1]
             elif len(domain) == 2:
                 web_name = domain[0]
 
@@ -294,8 +296,8 @@ def openPage(self, param, loopValue):
                 'web_name': web_name
             }
 
-            response = requests.post(self.config['collector']['certification_url'] + '/get_storage_state',
-                                     json=json_data)
+            poolUrl = self.config['collector']['certification_url'] + '/get_storage_state'
+            response = requests.post(poolUrl, json=json_data)
 
             if response.status_code == 200:
                 resp = response.json()
@@ -320,10 +322,15 @@ def openPage(self, param, loopValue):
                     """, local_storage, session_storage)
 
                 for cookie in cookies:
-                    self.browser.add_cookie(cookie)
+                    cookie['domain'] = domainStr
+                    try:
+                        self.browser.add_cookie(cookie)
+                    except Exception as e:
+                        recordLog(f'Cookie注入失败: {str(e)}')
 
                 # 刷新页面以应用存储数据
                 self.browser.refresh()
+                self.browser.get(url)
         recordLog('加载页面|Loading page: ' + url)
     except TimeoutException:
         recordLog(
@@ -335,13 +342,18 @@ def openPage(self, param, loopValue):
     except Exception as e:
         recordLog("Failed to load page: " + url)
     try:
-        self.history["index"] = self.browser.execute_script(
-            "return history.length")
+        if self.render_type == SELENIUM:
+            history_command = 'return history.length'
+            self.history["index"] = self.browser.execute_script(
+                history_command)
     except TimeoutException:
         try:
             self.browser.execute_script('window.stop()')
-            self.history["index"] = self.browser.execute_script(
-                "return history.length")
+
+            if self.render_type == SELENIUM:
+                history_command = 'return history.length'
+                self.history["index"] = self.browser.execute_script(
+                    history_command)
         except:
             self.history["index"] = 0
     except Exception as e:

@@ -11,7 +11,7 @@ import sys
 import time
 from multiprocessing import freeze_support
 
-from src.utils.dataoutput.kafka import MyKafkaProducer
+from ..utils.dataoutput.kafkaOutput.kafka_producer import MyKafkaProducer
 from ..const.const import *
 from ..handler.DataHandler import readFromExcel, saveData, removeDuplicateData
 from ..handler.ExecuteHandler import executeNode
@@ -90,8 +90,9 @@ class BrowserThread(Thread):
         # recordLog("Save Name for Task ID", id, "is:", self.saveName)
 
         # 创建任务数据目录
-        if not os.path.exists("Data/Task_" + str(id)):
-            os.mkdir("Data/Task_" + str(id))
+        task_dir = f"Data/Task_{id}"
+        if not os.path.exists(task_dir):
+            os.makedirs(task_dir)
         self.downloadFolder = "Data/Task_" + str(id) + "/" + self.saveName
         if not os.path.exists(self.downloadFolder):
             os.mkdir(self.downloadFolder)  # 创建保存文件夹用来保存截图和文件
@@ -124,6 +125,8 @@ class BrowserThread(Thread):
             current_dir = os.getcwd()
             # 构建目标文件的完整路径
             stealth_path = os.path.join(current_dir, "third_tools", "stealth.min.js")
+            if config['server']['deploy_os'] == WINDOWS:
+                stealth_path = os.path.join(current_dir, "src", "third_tools", "stealth.min.js")
             with open(stealth_path, 'r') as f:
                 js = f.read()
                 recordLog("Loading stealth.min.js")
@@ -175,9 +178,11 @@ class BrowserThread(Thread):
             self.browser.quit()
             sys.exit()
         try:
-            # self.save_threshold = service["saveThreshold"]  # 保存最低阈值
+
+            self.save_threshold = service["saveThreshold"]  # 保存最低阈值
             # 固定为1，即一条数据发送一次kafka
-            self.save_threshold = 1
+            if self.outputFormat == KAFKA:
+                self.save_threshold = 1
         except:
             self.save_threshold = 10
 
@@ -255,7 +260,7 @@ class BrowserThread(Thread):
                         bool(param["recordASField"]))
                 except:
                     self.outputParametersRecord.append(True)
-                if self.outputFormat == CSV or self.outputFormat == TXT or self.outputFormat == XLSX:
+                if self.outputFormat == CSV or self.outputFormat == XLSX:
                     if self.writeMode == 0:
                         # 当需要表头时打开注释
                         self.OUTPUT[0].append(param["name"])
@@ -288,10 +293,11 @@ class BrowserThread(Thread):
         removeDuplicateData(self)
         if self.outputFormat == MYSQL:
             self.mysql.close()
-        try:
-            quitWaitTime = self.service["quitWaitTime"]
-        except:
-            quitWaitTime = 60
+        # try:
+        #     quitWaitTime = self.service["quitWaitTime"]
+        # except:
+        #     quitWaitTime = 30
+        quitWaitTime = 5
         recordLog(f"The Task is completed, the browser will exit automatically and the temporary user directory will be cleaned up after {quitWaitTime} seconds, the waiting time can be set in the save Task dialog.")
         time.sleep(quitWaitTime)
         self.browser.quit()
@@ -300,6 +306,6 @@ class BrowserThread(Thread):
             shutil.rmtree(self.option["tmp_user_data_folder"])
         except:
             pass
-        self.monitor_event.set()
+        # self.monitor_event.set()
         recordLog("清理完成！|Clean up completed!")
         recordLog("您现在可以安全的关闭此窗口了。|You can safely close this window now.")

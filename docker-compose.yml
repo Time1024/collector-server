@@ -1,0 +1,15 @@
+version: '1.0'
+services:
+    collector:
+      image: collector
+      container_name: collector01
+#      hostname: collector
+      volumes:
+        - collector-data:/datastore
+      ports:
+        - 5001:5001
+      restart: unless-stopped
+
+volumes:
+  collector-data:
+

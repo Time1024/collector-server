@@ -68,6 +68,7 @@ class MyPlaywright:
         self.browser_options = {
             "headless": headless,  # 是否以无头模式启动
             "args": args or [],  # 启动参数
+            "timeout": 10000,
             "executable_path": executable_path  # 浏览器的可执行路径
         }
         self.url = url
@@ -85,12 +86,13 @@ class MyPlaywright:
         # 创建一个新的页面
         try:
             self.browser = sync_playwright().start().chromium.launch(**self.browser_options)
-            self.page = self.browser.new_page()
-            self.page.goto(self.url)
+            context = self.browser.new_context()
+            self.page = context.new_page()
+            self.page.set_default_timeout(10000)
+            self.page.goto(self.url, timeout=10000)
             self.switch_to = SwitchTo(page=self.page, brower=self.browser)
         except Exception as e:
             recordLog(f"Exception while starting browser: {e}")
-
 
     def close_browser(self):
         """
@@ -131,6 +133,8 @@ class MyPlaywright:
         :param iframe: 是否在 iframe 中查找，默认为 False。
         :return: 找到的元素。
         """
+        self.page = self.switch_to.default_content()
+        self.iframe_env = False
         try:
             if iframe:
                 element = self.find_element_recursive(self.page, selector)
@@ -138,7 +142,7 @@ class MyPlaywright:
                 # 等待页面加载完成
                 # self.page.wait_for_load_state("networkidle")
                 element = self.page.locator(f"xpath={selector}").first
-            if not element:
+            if element.count() == 0:
                 raise Exception(f"Element {selector} not found")
             return element
         except Exception as e:
@@ -227,7 +231,12 @@ class MyPlaywright:
 
     def execute_script(self, script):
         # 在页面上下文中执行 JavaScript 代码
-        return self.page.evaluate(script)
+        try:
+            res = self.page.evaluate(script)
+        except Exception as e:
+            recordLog(f"Exception while executing script: {e}")
+            return None
+        return res
 
     def refresh(self):
         # 刷新当前页面
@@ -245,7 +254,6 @@ class MyPlaywright:
     def page_source(self) -> str:
         # 获取当前页面的 HTML 源代码
         return self.page.content()
-
 
     def set_window_size(self, width, height):
         """
@@ -265,17 +273,19 @@ class MyPlaywright:
         """
         try:
             # 如果需要在新标签页打开，使用 Ctrl + Click
-            if new_tab:
-                with self.page.expect_popup() as popup_info:
+            with self.page.expect_popup(timeout=5000) as popup_info:
+
+                if new_tab:
                     self.page.keyboard.down("Control")
-                    element.click()
+                    element.click(timeout=30000)
                     self.page.keyboard.up("Control")
+                else:
+                    element.click(timeout=30000)
+
                 popup_page = popup_info.value
                 return popup_page
-            else:
-                element.click()
 
-        except Exception:
+        except Exception as e:
             # 如果普通点击失败，尝试滚动到视图中
             self.page.evaluate("el => el.scrollIntoView()", element)
             try:

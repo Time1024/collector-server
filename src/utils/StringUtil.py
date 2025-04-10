@@ -1,18 +1,21 @@
 
 import re
 
-def new_line(outputParameters, maxViewLength, record):
+from src.const.const import KAFKA
+
+
+def new_line(outputParameters, maxViewLength, record, outputFormat):
     line = []
     i = 0
     # 用的kafka传输数据，这里先写死用kv类型
-    resType = "kv"
-    if resType == "kv":
+    if outputFormat == KAFKA:
         json_data = {}
         for key, value in outputParameters.items():
             json_data[key] = value
             # res_dict = {key: value}
             # if record[i]:
-            print(key, " ", value, " ", end="")
+            print("key:", key, ", value:", value[:100])
+            print()
             i += 1
         return json_data
     else:
@@ -21,7 +24,6 @@ def new_line(outputParameters, maxViewLength, record):
             if record[i]:
                 print(value[:maxViewLength], " ", end="")
             i += 1
-    print("")
     return line
 
 def replace_field_values(orginal_text, outputParameters, browser=None):

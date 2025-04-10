@@ -1,7 +1,19 @@
 import csv
 import json
 import os
+import time
+
+from lxml import etree
 from openpyxl import Workbook, load_workbook
+import html2text
+import pdfkit
+import random
+from markdown import markdown
+from selenium.webdriver.common.by import By
+import base64
+
+from src.utils.LogUtil import recordLog
+
 
 def write_to_json(file_name, data, types, record, keys):
     keys = list(keys)
@@ -37,6 +49,7 @@ def write_to_json(file_name, data, types, record, keys):
     # write data to JSON
     with open(file_name, 'w', encoding='utf-8') as f:
         json.dump(json_data, f, ensure_ascii=False)
+
 
 def write_to_excel(file_name, data, types, record):
     # 首先，检查文件是否存在来决定是否处理第一行
@@ -125,7 +138,7 @@ def write_to_excel(file_name, data, types, record):
     #                     value = float(value)
     #                 except ValueError:
     #                     value = 0.0
-    #         if record[i]:
+    #         if scord[i]:
     #             to_write.append(value)
     #     first = False  # 更新 first 以跳过数据类型转换
     #     for col, item in enumerate(to_write):
@@ -142,8 +155,10 @@ def write_to_excel(file_name, data, types, record):
         # 行数读取
         num_rows = wb.active.max_row
         if num_rows > 1000:
-            print("Excel文件中的数据行数已超过1000行，过多的行数将会导致追加模式写入数据速度变慢，建议增大任务保存对话框中的“每采集多少条数据保存一次”选项的值以提升采集速度，或者更换为CSV文件或MySQL数据库存储数据。正在读取数据，请稍等...")
-            print("The number of rows in the Excel file already exceeds 1000, too many rows will cause the speed of writing data in append mode to slow down, it is recommended to increase the value of the 'Save every how many data' option in the Task save dialog to improve the collection speed, or replace it with CSV file or MySQL database to store data. Reading data, please wait...")
+            print(
+                "Excel文件中的数据行数已超过1000行，过多的行数将会导致追加模式写入数据速度变慢，建议增大任务保存对话框中的“每采集多少条数据保存一次”选项的值以提升采集速度，或者更换为CSV文件或MySQL数据库存储数据。正在读取数据，请稍等...")
+            print(
+                "The number of rows in the Excel file already exceeds 1000, too many rows will cause the speed of writing data in append mode to slow down, it is recommended to increase the value of the 'Save every how many data' option in the Task save dialog to improve the collection speed, or replace it with CSV file or MySQL database to store data. Reading data, please wait...")
         ws = wb.active
         if num_rows > 1000:
             print("读取数据完成，正在追加数据...")
@@ -185,13 +200,175 @@ def write_to_excel(file_name, data, types, record):
         print("保存Excel文件失败，请检查文件是否被其他程序打开。")
         print("Failed to save Excel file, please check if the file is opened by other programs.")
 
+
 def write_to_csv(file_name, data, record):
-    with open(file_name, 'a', encoding='utf-8-sig', newline="") as f:
-        f_csv = csv.writer(f)
-        for line in data:
-            to_write = []
-            for i in range(len(line)):
-                if record[i]:
-                    to_write.append(line[i])
-            f_csv.writerow(to_write)
+    try:
+        with open(file_name, 'a', encoding='utf-8-sig', newline="") as f:
+            f_csv = csv.writer(f)
+            for line in data:
+                to_write = []
+                for i in range(len(line)):
+                    if record[i]:
+                        to_write.append(line[i])
+                f_csv.writerow(to_write)
+            f.close()
+    except Exception as e:
+        recordLog(e)
+
+if __name__ == '__main__':
+    write_to_csv(r"D:\Codes\Spider\collection\collector-server\Data\Task_shanbei02\2025_01_23_14_43_46\2025_01_23_14_43_46.csv", [["1", "2", "3"], ["4", "5", "6"]], [True, True, True])
+
+def write_to_txt(file_name, data):
+    try:
+        with open(file_name, 'a', encoding='utf-8') as f:
+            f.write(str(data) + "\n")
         f.close()
+    except Exception as e:
+        recordLog(e)
+
+
+
+# 保存整个网页为markdown
+def save_page_as_md(self, file_path):
+    # 获取 HTML 内容
+    page_html = self.browser.page_source
+    pageHTML = etree.HTML(self.browser.page_source)
+
+    # 创建 HTML 到 Markdown 的转换器
+    h2t = html2text.HTML2Text()
+    h2t.ignore_links = False  # 保持链接
+    h2t.ignore_images = False  # 保持图片
+
+    # 将 HTML 转换为 Markdown
+    markdown_text = h2t.handle(page_html)
+
+    # 保存为 .md 文件
+    with open(file_path, 'w', encoding='utf-8') as md_file:
+        md_file.write(markdown_text)
+
+
+def save_page_as_pdf(self):
+    dir = 'D:\\tmp\\file0806\\'
+    file_path = dir + str(time.time()) + '_output.pdf'
+    # 获取 HTML 内容
+    page_html = self.browser.page_source
+    # time.sleep(10)
+    pdfkit.from_string(page_html, file_path, options={"enable-local-file-access": ""})
+    recordLog("save html as pdf: " + file_path)
+    # time.sleep(20)
+
+
+def save_page_as_mhtml(self):
+    # 读取文件路径，没有则创建
+    if len(self.OUTPUT) > 0:
+        result = self.OUTPUT[0]
+    else:
+        return
+    parent_path = result['file_path']
+    if parent_path == '':
+        parent_path = 'D:\\tmp\\file0806_null\\'
+    if not os.path.exists(parent_path):
+        os.makedirs(parent_path)
+
+    # 读取文件名
+    name = result['page_name']
+    if name == '':
+        name = str(time.time())
+    name = name + '.mhtml'
+    name = (name.replace('/', "").replace('\\', "")
+            .replace('|', '')).replace('  ', ' ')
+    file_path = parent_path + '\\' + name
+    if not os.path.exists(os.path.dirname(file_path)):
+        os.makedirs(os.path.dirname(file_path))
+
+    res = self.browser.execute_cdp_cmd('Page.captureSnapshot', {})
+    try:
+        with open(file_path, 'w', newline='') as sf:
+            sf.write(res['data'])
+    except Exception as e:
+        recordLog(e)
+    recordLog("save html to mhtml success! file: " + file_path)
+
+    random_number = random.randint(0, 10)
+    time.sleep(random_number)
+
+
+def save_page_as_markdown(self):
+    # 读取文件路径，没有则创建
+    if len(self.OUTPUT) > 0:
+        result = self.OUTPUT[0]
+    else:
+        return
+    try:
+        parent_path = result['file_path']
+    except Exception as e:
+        parent_path = 'D:\\tmp\\file0806_null'
+    if not os.path.exists(parent_path):
+        os.makedirs(parent_path)
+
+    # 读取文件名
+    try:
+        name = result['page_name']
+    except Exception as e:
+        name = str(time.time())
+    name = name + '.md'
+    name = (name.replace('/', "").replace('\\', "")
+            .replace('|', '')).replace('  ', ' ')
+    file_path = parent_path + '\\' + name
+    if not os.path.exists(os.path.dirname(file_path)):
+        os.makedirs(os.path.dirname(file_path))
+
+    xpath = "/html/body/div[1]/div[1]/div[1]/div[1]/div[1]"
+    body_element = self.browser.find_element(By.XPATH, xpath)
+    html_content = body_element.get_attribute("outerHTML")
+    try:
+        # 转换为 Markdown 格式
+        markdown_text = markdown(html_content)
+        # 保存为 Markdown 文件
+        with open(file_path, "w", encoding="utf-8") as md_file:
+            md_file.write(markdown_text)
+
+    except Exception as e:
+        recordLog(e)
+    recordLog("save html to mhtml success! file: " + file_path)
+
+    random_number = random.randint(0, 10)
+    time.sleep(random_number)
+
+def save_page_as_pdf2(self):
+    # 读取文件路径，没有则创建
+    if len(self.OUTPUT) > 0:
+        result = self.OUTPUT[0]
+    else:
+        return
+    try:
+        parent_path = result['file_path']
+    except Exception as e:
+        parent_path = 'D:\\tmp\\file0806_null'
+    if not os.path.exists(parent_path):
+        os.makedirs(parent_path)
+
+    # 读取文件名
+    try:
+        name = result['page_name']
+    except Exception as e:
+        name = str(time.time())
+    name = name + '.pdf'
+    name = (name.replace('/', "").replace('\\', "")
+            .replace('|', '')).replace('  ', ' ')
+    file_path = parent_path + '\\' + name
+    if not os.path.exists(os.path.dirname(file_path)):
+        os.makedirs(os.path.dirname(file_path))
+
+    pdf = self.browser.execute_cdp_cmd('Page.printToPDF', {})
+    try:
+        pdf_data = base64.b64decode(pdf['data'])
+        with open(file_path, "wb") as file:
+            file.write(pdf_data)
+    except Exception as e:
+        recordLog(e)
+    recordLog("save html to mhtml success! file: " + file_path)
+
+    random_number = random.randint(0, 10)
+    time.sleep(random_number)
+

@@ -42,7 +42,7 @@ def preprocess(procedure, task_version):
                     # 适配旧版本的任务，取消相对XPath的循环点击支持
                     node["parameters"]["xpath"] = ""
                     recordLog("您的任务版本号为" + task_version +
-                                       "，循环点击不支持相对XPath写法，已自动切换为纯循环的XPath")
+                              "，循环点击不支持相对XPath写法，已自动切换为纯循环的XPath")
         elif node["option"] == 3:  # 处理提取数据操作的节点
             node["parameters"]["recordASField"] = 0
             try:
@@ -102,7 +102,7 @@ def preprocess(procedure, task_version):
                     # 适配旧版本的任务，取消相对XPath的循环点击支持
                     node["parameters"]["xpath"] = ""
                     recordLog("您的任务版本号为" + task_version +
-                                       "，循环点击不支持相对XPath写法，已自动切换为纯循环的XPath")
+                              "，循环点击不支持相对XPath写法，已自动切换为纯循环的XPath")
         elif node["option"] == 8:  # 处理循环操作的节点
             try:
                 exitElement = node["parameters"]["exitElement"]
@@ -164,7 +164,7 @@ def preprocess(procedure, task_version):
                         content_type = ""
                         if param["relativeXPath"].find("/@href") >= 0 or param["relativeXPath"].find("/text()") >= 0 or \
                                 param["relativeXPath"].find(
-                                        "::text()") >= 0:
+                                    "::text()") >= 0:
                             content_type = ""
                         elif param["nodeType"] == 2:
                             content_type = "//@href"
